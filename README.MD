@@ -1,31 +1,36 @@
-# StoreIt
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-StoreIt is a private built web alterinative to already existing industry standard cloud storage
+## Getting Started
 
-> For now the purpose StoreIt serves as a basic one person cloud storage option
+First, run the development server:
 
-I built it because I was honestly tired of paying unreasonable amount of money for cloud storage that I sometimes rarely even use.
-StoreIt is a privately built, self-hosted web alternative to the industry-standard cloud storage services.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-> **Current purpose:** a simple, single-user personal cloud storage.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Why I Built It
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-I was tired of paying an unreasonable amount of money for cloud storage that I rarely use.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Future Plans
+## Learn More
 
-I plan to release StoreIt as a free, publicly available template for anyone who also wants to move away from industry cloud storage.
+To learn more about Next.js, take a look at the following resources:
 
-## Tech Stack
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-| Area                    | Technology                       |
-|-------------------------|----------------------------------|
-| **Frontend**            | Next.js                          |
-| **Frontend Styling**    | Vanilla CSS                      |
-| **Frontend Animations** | Framer Motion / GSAP             |
-| **Backend**             | Express.js on Node.js            |
-| **Database**            | PostgreSQL via Supabase          |
-| **Media Storage**       | Cloudflare R2                    |
-| **Job Management**      | Redis                            |
-| **Auth and Sessions**   | JWT                              |
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
