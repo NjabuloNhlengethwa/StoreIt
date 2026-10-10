@@ -1,5 +1,10 @@
 # StoreIt
 
+StoreIt is a private built web alterinative to already existing industry standard cloud storage
+
+> For now the purpose StoreIt serves as a basic one person cloud storage option
+
+I built it because I was honestly tired of paying unreasonable amount of money for cloud storage that I sometimes rarely even use.
 StoreIt is a privately built, self-hosted web alternative to the industry-standard cloud storage services.
 
 > **Current purpose:** a simple, single-user personal cloud storage.
