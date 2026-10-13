@@ -30,9 +30,9 @@ I plan to release StoreIt as a free, publicly available template for anyone who 
 | **Job Management**      | Redis                            |
 | **Auth and Sessions**   | JWT                              |
 
-**StoreIt Architecture and Design**
+# **StoreIt Architecture and Design**
 
-# ***Log in***
+ ***Log in***
 
 * Input for username and password  
 * Or secrete key (Needs no email or any user data)  
