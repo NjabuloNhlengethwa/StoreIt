@@ -4,10 +4,11 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import "./home_page.css";
 import { useState } from "react";
-import { Upload, Folder, Monitor } from "lucide-react";
+import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 
 export default function Home() {
   const [navSize, setNavSize] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const info_cards = [
     {
@@ -64,7 +65,17 @@ export default function Home() {
 
               <div className="input_group">
                 <label>Password</label>
-                <input type="password" placeholder="••••••••" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                />
+                <div
+                  type="button"
+                  className="password_toggle_btn"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <Eye size={20} /> : <EyeClosed size={20} />}
+                </div>
               </div>
 
               <div className="form_footer_row">
