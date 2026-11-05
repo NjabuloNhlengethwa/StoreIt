@@ -6,8 +6,8 @@
   --yellow_highlight: #ffe2af;
   --accent: #e37434;
   --background_accent_colour: #ececec;
-  --text-primary: #fff;
-  --text-secondary: #24b1b1;
+  --text_primary: #fff;
+  --text_secondary: #24b1b1;
 
   --font-display: var(--font-syne), sans-serif;
   --font-body: var(--font-dm-sans), sans-serif;
@@ -16,5 +16,6 @@
 body{
   margin: 0;
   background-color: var(--dark);
+  padding: 0 200px;
 }
 

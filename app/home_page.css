@@ -1,31 +1,31 @@
-.background_accent{
-  --background_accent_size : 200px;
-  background-color: var(--teal_highlight);
-  width: var(--background_accent_size);
-  height: var(--background_accent_size);
-  border-radius:100px;
-  filter: blur(200px);
+.background_accent {
+    --background_accent_size: 200px;
+    background-color: var(--teal_highlight);
+    width: var(--background_accent_size);
+    height: var(--background_accent_size);
+    border-radius: 100px;
+    filter: blur(200px);
 }
 
-.background_accent:nth-child(1){  
-  position: absolute;
-  top: 10px;
-  left: 10px;
+.background_accent:nth-child(1) {
+    position: absolute;
+    top: 10px;
+    left: 10px;
 }
 
-.background_accent:nth-child(2){
-  position: absolute;
-  bottom: 100px;
-  right: 10px;
+.background_accent:nth-child(2) {
+    position: absolute;
+    bottom: 100px;
+    right: 10px;
 }
 
 /* ============= HOME NAV ============= */
 
-.nav_bar{
-    width: 65%;
+.nav_bar {
+    width: 100%;
     height: fit-content;
-    background-color:var(--main);
-    border-radius: 50px ;
+    background-color: var(--main);
+    border-radius: 50px;
     margin: 20px auto;
     padding: 10px 15px;
 
@@ -34,51 +34,223 @@
 
     transition: all 1s ease-in-out;
 
-    p{
+    p {
         display: inline;
         font-size: 30px;
         font-family: var(--font-display);
         font-weight: 700;
-        margin: auto 0; 
-        color: var(--text-primary);
+        margin: auto 0;
+        color: var(--text_primary);
         padding-left: 10px;
     }
 
-    .login_button{
+    .login_button {
         display: inline;
         font-size: 18px;
         font-family: var(--font-display);
         font-weight: 600;
-        margin: 0; 
-        color: var(--text-primary);
+        margin: 0;
+        color: var(--text_primary);
         background-color: var(--background);
-        padding: 10px  15px;
+        padding: 10px 15px;
         border-radius: 50px;
         border: none;
         cursor: pointer;
         transition: all 0.3s ease-in;
     }
 
-    .login_button:hover{
-        box-shadow : 0 0 0 2px var(--teal_highlight);
+    .login_button:hover {
+        box-shadow: 0 0 0 2px var(--teal_highlight);
     }
 }
 
-.nav_bar.smaller_nav{
-    width: 20%;
+.nav_bar.smaller_nav {
+    width: 25%;
 }
 
-.logo_nav{
+.logo_nav {
     transition: all 0.3s ease-in-out;
 }
 
-.logo_nav:hover{
+.logo_nav:hover {
     rotate: -8deg;
     scale: 1.3;
 }
 
 /* ============= HOME BODY ============= */
 
-.home_body{
+.home_body {
+    display: flex;
+    gap: 20px;
 
+    .left_column,
+    .right_column {
+        width: 80%;
+        height: fit-content;
+    }
+
+    .left_column {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 20px;
+        margin: auto 0;
+
+        span {
+            font-size: 80px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--text_secondary);
+        }
+
+    }
+
+    .right_column {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 20px;
+        height: 500px;
+    }
+
+    .left_column>p {
+        font-size: 20px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--text_secondary);
+        margin: 0;
+        padding-left: 20px;
+    }
+}
+
+.login_container {
+    padding: 20px 40px;
+    width: 80%;
+    height: max-content;
+    background-color: var(--yellow_highlight);
+    border-radius: 20px;
+    height: fit-content;
+
+    h3 {
+        font-size: 30px;
+        font-family: var(--font-display);
+        font-weight: 500;
+        color: var(--text_secondary);
+        margin: 0;
+    }
+
+    p {
+        font-size: 25px;
+        font-family: var(--font-body);
+        font-weight: 200;
+        color: var(--text_secondary);
+        margin: 0;
+    }
+
+    .input_group {
+        display: grid;
+        grid-template-rows: auto auto;
+
+        &>label {
+            font-family: var(--font-display);
+            color: var(--text_secondary);
+            height: fit-content;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        &>input {
+            border: 0;
+            border-radius: 10px;
+            height: 40px;
+            padding: 0 20px;
+        }
+    }
+
+    .form_footer_row {
+        display: grid;
+        grid-template-columns: auto auto;
+        padding: 20px 0;
+        font-family: var(--font-display);
+        justify-content: space-between;
+        align-items: center;
+
+        &>a {
+            display: flex;
+        }
+
+        .remember_me {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text_secondary, #666);
+            user-select: none;
+            position: relative;
+
+            input[type="checkbox"] {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+                height: 0;
+                width: 0;
+            }
+
+            .checkbox_custom {
+                position: relative;
+                display: inline-block;
+                width: 44px;
+                height: 24px;
+                background-color: rgba(0, 0, 0, 0.1);
+                border-radius: 50px;
+                transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .checkbox_custom::after {
+                content: "";
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 20px;
+                height: 20px;
+                background-color: white;
+                border-radius: 50%;
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            input[type="checkbox"]:checked~.checkbox_custom {
+                background-color: var(--teal_highlight, #0d9488);
+            }
+
+            input[type="checkbox"]:checked~.checkbox_custom::after {
+                transform: translateX(20px);
+            }
+
+            input[type="checkbox"]:focus-visible~.checkbox_custom {
+                outline: 2px solid var(--teal_highlight, #0d9488);
+                outline-offset: 2px;
+            }
+        }
+    }
+}
+
+.submit_btn {
+    width: 100%;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+}
+
+
+
+.info_cards_display {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+
+    width: 80%;
+    margin: 0 auto;
+    gap: 40px;
 }
