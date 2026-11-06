@@ -1,0 +1,36 @@
+.background_accent {
+    --background_accent_size: 200px;
+    background-color: var(--teal_highlight);
+    width: var(--background_accent_size);
+    height: var(--background_accent_size);
+    border-radius: 100px;
+    filter: blur(100px);
+    z-index: -10;
+    position: fixed;
+}
+
+.background_accent:nth-child(1) {
+    top: 10px;
+    left: 10px;
+}
+
+.background_accent:nth-child(2) {
+    bottom: 100px;
+    right: 10px;
+}
+
+/* BODY */
+
+.cloud_space {
+    padding: 15px;
+    width: 100%;
+    height: 86vh;
+    background-color: var(--dark);
+    border: 1px solid var(--main);
+    border-radius: 20px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+
+    font-family: var(--font-body);
+    color: white;
+}

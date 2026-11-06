@@ -9,6 +9,12 @@ import { div, p } from "motion/react-client";
 import { Toaster, toast } from "sonner";
 import Image from "next/image";
 
+// COMPONENTS IMPORT
+import Navbar from "../components/Navbar";
+import StorageBar from "../components/StorageBar";
+
+import { useStorage } from "../context/StorageContext";
+
 export default function Home() {
   // OVERLAYS USESTATES
   const [dragEnter, setDragEnter] = useState(false);
@@ -16,6 +22,7 @@ export default function Home() {
 
   // DATA USESTATE
   const [files, setFiles] = useState([]);
+  const { convertByte } = useStorage();
 
   const dragCounter = useRef(0);
 
@@ -48,8 +55,6 @@ export default function Home() {
     // DON'T FORGET THIS FOR PREVIEWING LATER
     // <img src={URL.createObjectURL(f.file)} />
 
-    // console.log(newUploadedFiles);
-
     // OUKAY CHECK IF THE NEW FIELS ARRAY HAS FILES
     // THAT HAVE ALREADY BEEN UPLOADED
 
@@ -58,7 +63,6 @@ export default function Home() {
       0,
     );
 
-    // if (verifyFileLimit > 2147483648) {
     if (verifyFileLimit > 2147483648) {
       toast.error("Can't upload file above 2GB.");
       return;
@@ -105,21 +109,6 @@ export default function Home() {
     setFiles(newfiles);
   };
 
-  const convertByte = (bytes) => {
-    // RETURN B SIZE < 1024
-    if (bytes < 1024) return bytes + " B";
-
-    // RETURN KB SIZE = 1024
-    if (bytes < 1048576) return (bytes / 1024).toFixed(2).toString() + " KB";
-
-    // RETURN MB SIZE = 1,048,576
-    if (bytes < 1073741824)
-      return (bytes / 1048576).toFixed(2).toString() + " MB";
-
-    // RETURN GB SIZE = 1,073,741,824
-    return (bytes / 1073741824).toFixed(2).toString() + " MB";
-  };
-
   const cancelFileUpload = () => {
     setFiles([]);
 
@@ -136,17 +125,15 @@ export default function Home() {
   };
 
   return (
-    <div
-      onDragEnter={handleDragEnter}
-      onDragLeave={handleDragLeave}
-      onDragOver={handleDragOver}
-      onDrop={handleDrop}
-    >
-      <div className="background_accent"></div>
-      <div className="background_accent"></div>
-      <Toaster richColors />
+    <AnimatePresence>
+      <div
+        onDragEnter={handleDragEnter}
+        onDragLeave={handleDragLeave}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
+      >
+        <Toaster richColors />
 
-      <AnimatePresence>
         {dragEnter && !showFilePreview && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
@@ -161,9 +148,6 @@ export default function Home() {
             <p>Drop files to upload</p>
           </motion.div>
         )}
-      </AnimatePresence>
-
-      <AnimatePresence>
         {showFilePreview && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
@@ -177,22 +161,25 @@ export default function Home() {
             </div>
             <div className="file_container">
               <div className="file_info_display">
-                <AnimatePresence>
-                  {dragEnter && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
-                      animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                      exit={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="nested_upload_overlay"
-                    >
-                      <div className="icon_wrapper">
-                        <Upload size={40} />
-                      </div>
-                      <p>Drop files to upload</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {dragEnter && (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      scale: 0.8,
+                      x: "-50%",
+                      y: "-50%",
+                    }}
+                    animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
+                    exit={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="nested_upload_overlay"
+                  >
+                    <div className="icon_wrapper">
+                      <Upload size={40} />
+                    </div>
+                    <p>Drop files to upload</p>
+                  </motion.div>
+                )}
                 <h2>Drop or remove file here</h2>
                 {files.map((file, index) => {
                   return (
@@ -222,67 +209,35 @@ export default function Home() {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
 
-      {/* <h2>FILES LIST TEST</h2>
-              {files.map((file) => {
-                return (
-                  <div key={file.name}>
-                    <p>{file.name}</p>
-                    <p>{file.size}</p>
-                    <p>{file.type}</p>
-                  </div>
-                );
-              })} */}
-      <div className="nav_bar">
-        <p className="logo_nav">StoreIt</p>
-
-        <button
-          onClick={() => {
-            setNavSize(true);
-          }}
-          className="login_button"
-        >
-          <div className="profile_icon"></div>
-          {"Njabulo"}
-        </button>
-      </div>
-      <div className="welcome_wrapper">
-        {/* LEFT COLUMN */}
-        <div className="left_column">
-          <p className="welcome_msg">Welcome Back, Sir</p>
-          <p>Your Cloud Awaits</p>
-        </div>
-        {/* RIGHT COLUMN */}
-        <div className="right_column">
-          <div className="upload_files">
-            <div className="icon_wrapper">
-              <Upload size={40} />
+        <div className="welcome_wrapper">
+          {/* LEFT COLUMN */}
+          <div className="left_column">
+            <p className="welcome_msg">Welcome Back, Sir</p>
+            <p>Your Cloud Awaits</p>
+          </div>
+          {/* RIGHT COLUMN */}
+          <div className="right_column">
+            <div className="upload_files">
+              <div className="icon_wrapper">
+                <Upload size={40} />
+              </div>
+              <p>Drop files to upload</p>
+              <p>or choose them from your device</p>
+              <input
+                type="file"
+                multiple
+                className="upload_file_button"
+                onChange={handleButtonUpload}
+              />
             </div>
-            <p>Drop files to upload</p>
-            <p>or choose them from your device</p>
-            <input
-              type="file"
-              multiple
-              className="upload_file_button"
-              onChange={handleButtonUpload}
-            />
           </div>
         </div>
 
-        {/* <div>
-          <h2>FILES LIST TEST</h2>
-          {files.map((file) => {
-            return (
-              <div key={file.name}>
-                <p>{file.name}</p>
-                <p>{file.size}</p>
-                <p>{file.type}</p>
-              </div>
-            );
-          })}
-        </div> */}
+        <div className="home_page_body">
+          <StorageBar />
+        </div>
       </div>
-    </div>
+    </AnimatePresence>
   );
 }

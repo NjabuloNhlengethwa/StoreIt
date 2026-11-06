@@ -16,14 +16,20 @@
   --success: #37B124;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* Total width of the scrollbar */
 ::-webkit-scrollbar {
-  width: 15px;
+  width: 5px;
 }
 
 /* The track (background) of the scrollbar */
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  /* background: var(--background); */
   border-radius: 10px;
 }
 
@@ -31,6 +37,7 @@
 ::-webkit-scrollbar-thumb {
   background: var(--teal_highlight);
   border-radius: 10px;
+  
 }
 
 /* Handle on hover */
