@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import styles from "./page.module.css";
-import "./home_page.css";
+import "./login_page.css";
 import { useState } from "react";
 import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 
-export default function Home() {
+export default function Login() {
   const [navSize, setNavSize] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 

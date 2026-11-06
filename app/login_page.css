@@ -19,15 +19,16 @@
     right: 10px;
 }
 
-/* ============= HOME NAV ============= */
+/* ============= LOG IN NAV ============= */
 
 .nav_bar {
     width: 100%;
+    box-sizing: border-box;
     height: fit-content;
     background-color: var(--main);
     border-radius: 50px;
     margin: 20px auto;
-    padding: 10px 15px;
+    padding: 10px 10px;
 
     display: flex;
     justify-content: space-between;
