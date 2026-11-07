@@ -19,42 +19,44 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <div className={`${navSize ? "smaller_nav" : ""} nav_bar`}>
-      <div className="background_accent"></div>
-      <div className="background_accent"></div>
-      <p className="logo_nav">StoreIt</p>
+    <>
+      <div className="background_accent1"></div>
+      <div className="background_accent2"></div>
+      <div className={`${navSize ? "smaller_nav" : ""} nav_bar`}>
+        <p className="logo_nav">StoreIt</p>
 
-      {userLogin && (
-        <nav className="nav_links">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`nav_link ${pathname === link.href ? "active" : ""}`}
-            >
-              {link.icon}
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-      <div>
-        {userLogin ? (
-          <button className="login_button">
-            <div className="profile_icon"></div>
-            <p>{"Njabulo"}</p>
-          </button>
-        ) : (
-          <button
-            onClick={() => {
-              setNavSize(true);
-            }}
-            className="login_button"
-          >
-            <p>{!navSize ? "Log in with Google" : "Let's get started"}</p>
-          </button>
+        {userLogin && (
+          <nav className="nav_links">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`nav_link ${pathname === link.href ? "active" : ""}`}
+              >
+                {link.icon}
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         )}
+        <div>
+          {userLogin ? (
+            <button className="login_button">
+              <div className="profile_icon"></div>
+              <p>{"Njabulo"}</p>
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                setNavSize(true);
+              }}
+              className="login_button"
+            >
+              <p>{!navSize ? "Log in with Google" : "Let's get started"}</p>
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -1,12 +1,17 @@
 "use client";
 
-import Image from "next/image";
+
+// DATABASE IMPORTS
+import supabase from "./config/supabaseClient"
+
 import "./login_page.css";
 import { useState } from "react";
 import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
+
+  console.log(supabase)
 
   const info_cards = [
     {

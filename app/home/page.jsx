@@ -13,7 +13,11 @@ import Image from "next/image";
 import Navbar from "../components/Navbar";
 import StorageBar from "../components/StorageBar";
 
+// CONTEXT IMPORT
 import { useStorage } from "../context/StorageContext";
+
+// ACTIONS IMPORTS
+import { uploadFiles } from "../actions/upload";
 
 export default function Home() {
   // OVERLAYS USESTATES
@@ -116,13 +120,6 @@ export default function Home() {
 
     setShowFilePreview(false);
   };
-  const uploadFiles = () => {
-    toast.loading("Uploading files...");
-
-    setTimeout(() => {
-      toast.dismiss();
-    }, 3000);
-  };
 
   return (
     <AnimatePresence>
@@ -205,7 +202,7 @@ export default function Home() {
               </div>
 
               <button onClick={() => cancelFileUpload()}>Cancel</button>
-              <button onClick={() => uploadFiles()}>Upload files</button>
+              <button onClick={() => uploadFiles(files, setShowFilePreview, setFiles)}>Upload files</button>
             </div>
           </motion.div>
         )}

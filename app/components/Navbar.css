@@ -1,3 +1,24 @@
+.background_accent1, .background_accent2 {
+    --background_accent_size: 200px;
+    background-color: var(--teal_highlight);
+    width: var(--background_accent_size);
+    height: var(--background_accent_size);
+    border-radius: 100px;
+    filter: blur(100px);
+    z-index: -10;
+    position: absolute;
+}
+
+.background_accent1{
+    top: 10px;
+    left: 10px;
+}
+
+.background_accent2 {
+    bottom: 10px;
+    right: 10px;
+}
+
 .nav_bar {
     width: 100%;
     box-sizing: border-box;
