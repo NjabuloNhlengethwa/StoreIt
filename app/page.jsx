@@ -1,14 +1,17 @@
 "use client";
 
-import Image from "next/image";
-import styles from "./page.module.css";
-import "./home_page.css";
+
+// DATABASE IMPORTS
+import supabase from "./config/supabaseClient"
+
+import "./login_page.css";
 import { useState } from "react";
 import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 
-export default function Home() {
-  const [navSize, setNavSize] = useState(false);
+export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
+
+  console.log(supabase)
 
   const info_cards = [
     {
@@ -30,23 +33,8 @@ export default function Home() {
 
   return (
     <div>
-      <div className="background_accent"></div>
-      <div className="background_accent"></div>
 
       <main>
-        <div className={`${navSize ? "smaller_nav" : ""} nav_bar`}>
-          <p className="logo_nav">StoreIt</p>
-
-          <button
-            onClick={() => {
-              setNavSize(true);
-            }}
-            className="login_button"
-          >
-            {!navSize ? "Log in with Google" : "Let's get started"}
-          </button>
-        </div>
-
         <div className="home_body">
           <div className="left_column">
             <span>Your files.</span>

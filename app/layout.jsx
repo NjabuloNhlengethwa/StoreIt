@@ -1,5 +1,7 @@
 import { DM_Sans, Syne } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/Navbar.jsx";
+import { StorageProvider } from "./context/StorageContext";
 
 const SyneFont = Syne({
   variable: "--font-syne",
@@ -19,7 +21,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${SyneFont.variable} ${DM_SansFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        <StorageProvider>
+          <Navbar />
+          {children}
+        </StorageProvider>
+      </body>
     </html>
   );
 }
