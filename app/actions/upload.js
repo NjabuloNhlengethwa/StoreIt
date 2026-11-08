@@ -4,7 +4,12 @@ import { toast } from "sonner";
 
 import { v7 } from "uuid";
 
-export const uploadFiles = async (files, setShowFilePreview, setFiles) => {
+export const uploadFiles = async (
+  currentDirectory,
+  files,
+  setShowFilePreview,
+  setFiles,
+) => {
   if (files.length === 0) {
     toast.error("No files selected.");
     return;
@@ -20,15 +25,16 @@ export const uploadFiles = async (files, setShowFilePreview, setFiles) => {
       const id = v7();
       return {
         type: "file",
+        user_id: null,
         object: file,
         file_id: id,
-        parent_id: null,
+        parent_id: currentDirectory,
         file_name: file.name,
         file_size: file.size,
         file_type: file.type,
-        creation_date: new Date(),
+        created_at: new Date(),
         marked_for_deletion: false,
-        marked_for_deletion_date: null,
+        deleted_at: null,
       };
     });
 
@@ -47,7 +53,7 @@ export const uploadFiles = async (files, setShowFilePreview, setFiles) => {
       }),
     );
 
-    console.log(r2Responses)
+    console.log(r2Responses);
 
     const allUploaded = r2Responses.every(
       (res) => res.$metadata.httpStatusCode === 200,
@@ -65,7 +71,7 @@ export const uploadFiles = async (files, setShowFilePreview, setFiles) => {
 
     toast.dismiss();
     toast.success("Uploaded successfully!");
-    setFiles([])
+    setFiles([]);
     setShowFilePreview(false);
   } catch (error) {
     console.error("Upload error:", error);

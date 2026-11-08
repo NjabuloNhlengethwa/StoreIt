@@ -4,8 +4,18 @@ import "./cloud.css";
 // COMPONENTS IMPORT
 import { Toaster, toast } from "sonner";
 import StorageBar from "../components/StorageBar";
+import { useApp } from "../context/AppContex";
+import { useEffect } from "react";
 
 export default function Home() {
+  const { convertByte, user, router } = useApp();
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/");
+    }
+  });
+  
   return (
     <div>
       <div className="cloud_space">
@@ -19,7 +29,6 @@ export default function Home() {
           </div>
 
           <div className="folder_file_display">
-
             <div>askjbasck</div>
             <div>askjbasck</div>
             <div>askjbasck</div>

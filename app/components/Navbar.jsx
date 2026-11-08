@@ -7,6 +7,8 @@ import "./Navbar.css";
 
 import { Home, Cloud, Settings } from "lucide-react";
 
+import { useApp } from "../context/AppContex";
+
 const links = [
   { href: "/home", label: "Home", icon: <Home size="20px" /> },
   { href: "/cloud", label: "Cloud", icon: <Cloud size="20px" /> },
@@ -15,8 +17,13 @@ const links = [
 
 export default function Navbar() {
   const [navSize, setNavSize] = useState(false);
-  const userLogin = 1;
   const pathname = usePathname();
+
+  const { user, logout } = useApp();
+
+  // const logoutUser = () => {
+
+  // };
 
   return (
     <>
@@ -25,7 +32,7 @@ export default function Navbar() {
       <div className={`${navSize ? "smaller_nav" : ""} nav_bar`}>
         <p className="logo_nav">StoreIt</p>
 
-        {userLogin && (
+        {user && (
           <nav className="nav_links">
             {links.map((link) => (
               <Link
@@ -40,8 +47,8 @@ export default function Navbar() {
           </nav>
         )}
         <div>
-          {userLogin ? (
-            <button className="login_button">
+          {user ? (
+            <button className="login_button" onClick={() => logout()}>
               <div className="profile_icon"></div>
               <p>{"Njabulo"}</p>
             </button>

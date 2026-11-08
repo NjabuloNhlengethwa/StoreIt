@@ -1,32 +1,36 @@
 "use client";
 
 import "./home_page.css";
-import { useRef, useState } from "react";
-import { ClosedCaption, Folder, Upload, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Folder, Upload, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { div, p } from "motion/react-client";
 
 import { Toaster, toast } from "sonner";
-import Image from "next/image";
 
 // COMPONENTS IMPORT
 import Navbar from "../components/Navbar";
 import StorageBar from "../components/StorageBar";
 
 // CONTEXT IMPORT
-import { useStorage } from "../context/StorageContext";
+import { useApp } from "../context/AppContex";
 
 // ACTIONS IMPORTS
 import { uploadFiles } from "../actions/upload";
 
 export default function Home() {
+  // DATA USESTATE
+  const [files, setFiles] = useState([]);
+  const { convertByte, user, router } = useApp();
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/");
+    }
+  });
   // OVERLAYS USESTATES
   const [dragEnter, setDragEnter] = useState(false);
   const [showFilePreview, setShowFilePreview] = useState(false);
-
-  // DATA USESTATE
-  const [files, setFiles] = useState([]);
-  const { convertByte } = useStorage();
 
   const dragCounter = useRef(0);
 
@@ -202,7 +206,18 @@ export default function Home() {
               </div>
 
               <button onClick={() => cancelFileUpload()}>Cancel</button>
-              <button onClick={() => uploadFiles(files, setShowFilePreview, setFiles)}>Upload files</button>
+              <button
+                onClick={() =>
+                  uploadFiles(
+                    currentDirectory,
+                    files,
+                    setShowFilePreview,
+                    setFiles,
+                  )
+                }
+              >
+                Upload files
+              </button>
             </div>
           </motion.div>
         )}

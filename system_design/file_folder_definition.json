@@ -32,6 +32,6 @@
             "avatar_url": "https://example.com"
         },
         "role": "admin",
-        "creation_date": "date"
+        "created_at": "date"
     }
 ]

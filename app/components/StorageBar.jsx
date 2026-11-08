@@ -1,9 +1,9 @@
 import "./StorageBar.css";
 
-import { useStorage } from "../context/StorageContext";
+import { useApp } from "../context/AppContex";
 
 export default function StorageBar() {
-  const { maxCloudStorageSize, sizeOfFilesInDB, convertByte } = useStorage();
+  const { maxCloudStorageSize, sizeOfFilesInDB, convertByte } = useApp();
   return (
     <div className="used_storage">
       <p>
