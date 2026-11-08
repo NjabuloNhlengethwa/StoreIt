@@ -11,8 +11,12 @@ const cookieOptions = {
 
 export async function GET() {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("sb-access-token")?.value;
-  const refreshToken = cookieStore.get("sb-refresh-token")?.value;
+  const accessToken = cookieStore.get(
+    process.env.SUPABASE_ACC_TKN_STRING,
+  )?.value;
+  const refreshToken = cookieStore.get(
+    process.env.SUPABASE_REFR_TKN_STRING,
+  )?.value;
 
   if (accessToken) {
     const { data, error } = await supabase.auth.getUser(accessToken);

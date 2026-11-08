@@ -1,13 +1,12 @@
 import supabase from "../../../config/supabaseClient";
 import { cookies } from "next/headers";
-import bcrypt from "bcryptjs";
-
-import { useApp } from "@/app/context/AppContex";
 
 export async function POST(request) {
+  const cookieStore = await cookies();
+  cookieStore.delete(process.env.SUPABASE_ACC_TKN_STRING);
+  cookieStore.delete(process.env.SUPABASE_REFR_TKN_STRING);
 
-    
   return Response.json({
-    user: { id: data.user_id, email: auth.user.email },
+    logged: true,
   });
 }

@@ -6,6 +6,7 @@ import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useRouter } from "next/navigation";
 import { useApp } from "./context/AppContex";
+import { data } from "motion/react-client";
 
 export default function Login() {
   const router = useRouter();
@@ -14,7 +15,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { user } = useApp();
+  const { user, setUser } = useApp();
 
   useEffect(() => {
     if (user) {
@@ -37,6 +38,7 @@ export default function Login() {
         return;
       }
 
+      setUser(data);
       router.push("/home");
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
@@ -90,6 +92,7 @@ export default function Login() {
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
+                  autoComplete="current-password"
                   value={password}
                   required
                   onChange={(e) => setPassword(e.target.value)}
