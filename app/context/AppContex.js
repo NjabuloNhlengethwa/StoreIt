@@ -14,9 +14,8 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
   const [sizeOfFilesInDB, setSizeOfFilesInDB] = useState(10737418240);
   const maxCloudStorageSize = 1024 * 1024 * 1024 * 100;
-  const [currentDirectory, setCurrentDirectory] = useState(
-    "40a0aa0a-7435-45f6-a3c3-c56cc1e35fb9",
-  );
+  const [currentDirectory, setCurrentDirectory] = useState("");
+  const rootDirectory = "40a0aa0a-7435-45f6-a3c3-c56cc1e35fb9";
 
   // LOGIN STATE, KEPT IN MEMORY
   const [user, setUser] = useState(null);
@@ -72,6 +71,7 @@ export function AppProvider({ children }) {
         setSizeOfFilesInDB,
         maxCloudStorageSize,
         convertByte,
+        rootDirectory,
         currentDirectory,
         setCurrentDirectory,
         user,
