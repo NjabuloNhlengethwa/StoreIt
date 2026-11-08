@@ -82,14 +82,22 @@ export async function POST(request) {
     path: "/",
   };
 
-  cookieStore.set("sb-access-token", auth.session.access_token, {
-    ...cookieOptions,
-    maxAge: auth.session.expires_in,
-  });
-  cookieStore.set("sb-refresh-token", auth.session.refresh_token, {
-    ...cookieOptions,
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  cookieStore.set(
+    process.env.SUPABASE_ACC_TKN_STRING,
+    auth.session.access_token,
+    {
+      ...cookieOptions,
+      maxAge: auth.session.expires_in,
+    },
+  );
+  cookieStore.set(
+    process.env.SUPABASE_REFR_TKN_STRING,
+    auth.session.refresh_token,
+    {
+      ...cookieOptions,
+      maxAge: 60 * 60 * 24 * 30,
+    },
+  );
 
   return Response.json({
     user: { id: data.user_id, email: auth.user.email },

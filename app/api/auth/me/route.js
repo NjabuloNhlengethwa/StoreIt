@@ -33,14 +33,22 @@ export async function GET() {
     });
 
     if (!error && data.session) {
-      cookieStore.set("sb-access-token", data.session.access_token, {
-        ...cookieOptions,
-        maxAge: data.session.expires_in,
-      });
-      cookieStore.set("sb-refresh-token", data.session.refresh_token, {
-        ...cookieOptions,
-        maxAge: 60 * 60 * 24 * 30,
-      });
+      cookieStore.set(
+        process.env.SUPABASE_ACC_TKN_STRING,
+        data.session.access_token,
+        {
+          ...cookieOptions,
+          maxAge: data.session.expires_in,
+        },
+      );
+      cookieStore.set(
+        process.env.SUPABASE_REFR_TKN_STRING,
+        data.session.refresh_token,
+        {
+          ...cookieOptions,
+          maxAge: 60 * 60 * 24 * 30,
+        },
+      );
       return Response.json({
         user: { id: data.user.id, email: data.user.email },
       });
