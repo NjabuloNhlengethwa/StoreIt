@@ -42,35 +42,17 @@ export async function POST(request) {
     process.env.SUPABASE_PUBLISHABLE_KEY,
   );
 
-  let { data: auth, error: authError } =
+  const { data: auth, error: authError } =
     await signInClient.auth.signInWithPassword({
       email: normalizedEmail,
       password,
     });
 
-  if (authError) {
-    const { error: createError } = await supabase.auth.admin.createUser({
-      email: normalizedEmail,
-      password,
-      email_confirm: true,
-    });
-
-    if (createError) {
-      console.error("Create auth user failed:", createError.message);
-    }
-
-    ({ data: auth, error: authError } =
-      await signInClient.auth.signInWithPassword({
-        email: normalizedEmail,
-        password,
-      }));
-  }
-
   if (authError || !auth.session) {
     console.error("Sign in failed:", authError?.message);
     return Response.json(
-      { message: "Could not log in, please try again." },
-      { status: 500 },
+      { message: "Invalid email or password!" },
+      { status: 401 },
     );
   }
 
@@ -100,6 +82,6 @@ export async function POST(request) {
   );
 
   return Response.json({
-    user: { id: data.user_id, email: auth.user.email },
+    user: { id: auth.user.id, email: auth.user.email },
   });
 }

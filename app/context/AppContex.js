@@ -22,10 +22,11 @@ export function AppProvider({ children }) {
   const [authLoading, setAuthLoading] = useState(true);
 
   const router = useRouter();
+  
   useEffect(() => {
     async function checkLogin() {
       try {
-        const res = await fetch("/api/auth/me", { credentials: "include" });
+        const res = await fetch("/api/auth/me");
         if (res.ok) {
           const data = await res.json();
           setUser(data.user);
@@ -42,7 +43,7 @@ export function AppProvider({ children }) {
   }, []);
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+    await fetch("/api/auth/logout", { method: "POST" });
 
     setUser(null);
 

@@ -85,7 +85,7 @@ export default function Home() {
       );
     });
 
-    console.log("fILES THAT ARE ALREADY ADDED : " + fileAlreadyLoaded);
+    // console.log("fILES THAT ARE ALREADY ADDED : " + fileAlreadyLoaded);
 
     // REMOVE THE FILES FROM THE NEW FILE ARRAY
     // THEN STORE THOSE FILES TO SHOW IN THE TOAST ERROR
@@ -98,7 +98,7 @@ export default function Home() {
       return true;
     });
 
-    console.log("NEW FILTERED FILED : " + newFilteredFiles);
+    // console.log("NEW FILTERED FILED : " + newFilteredFiles);
 
     setFiles((prev) => [...prev, ...newFilteredFiles]);
 
@@ -137,8 +137,6 @@ export default function Home() {
 
   const previewFile = async (file) => {
     const url = URL.createObjectURL(file);
-
-    console.log("File URL: ", url);
 
     setPreviewUrl({
       URL: url,
@@ -279,6 +277,7 @@ export default function Home() {
                     files,
                     setShowFilePreview,
                     setFiles,
+                    user,
                   )
                 }
               >
