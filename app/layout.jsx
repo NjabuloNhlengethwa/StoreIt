@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar.jsx";
 import { AppProvider } from "./context/AppContex";
 import { Toaster } from "sonner";
+import { AnimatePresence } from "framer-motion";
 
 const SyneFont = Syne({
   variable: "--font-syne",
@@ -23,11 +24,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${SyneFont.variable} ${DM_SansFont.variable}`}>
       <body>
-        <AppProvider>
-          <Navbar />
-          <Toaster richColors />
-          {children}
-        </AppProvider>
+        <AnimatePresence>
+          <AppProvider>
+            <Navbar />
+            <Toaster richColors />
+            {children}
+          </AppProvider>
+        </AnimatePresence>
       </body>
     </html>
   );

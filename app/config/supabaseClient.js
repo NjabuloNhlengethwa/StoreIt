@@ -1,10 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseURL = process.env.SUPABASE_URL;
-const supabaseKEY = process.env.SUPABASE_PUBLISHABLE_KEY;
-
-const supabase = createClient(supabaseURL, supabaseKEY, {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
-
-export default supabase;
+export function makeClient(accessToken) {
+  return createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      ...(accessToken && {
+        global: { headers: { Authorization: `Bearer ${accessToken}` } },
+      }),
+    },
+  );
+}

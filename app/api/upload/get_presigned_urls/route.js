@@ -3,7 +3,6 @@ import {
   PutObjectCommand,
   getSignedUrl,
 } from "../../../config/cloudflareR2Client";
-import supabase from "../../../config/supabaseClient";
 
 export async function PUT(request) {
   const { files_info } = await request.json();

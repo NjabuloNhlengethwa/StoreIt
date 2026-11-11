@@ -6,7 +6,7 @@ import { Folder, FolderArchive, Upload, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { div, p } from "motion/react-client";
 
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 
 // COMPONENTS IMPORT
 import Navbar from "../components/Navbar";
@@ -22,11 +22,11 @@ import Image from "next/image";
 export default function Home() {
   // DATA USESTATE
   const [files, setFiles] = useState([]);
-  const { convertByte, user, router, rootDirectory } = useApp();
+  const { convertByte, user, router, rootDirectory, loading } = useApp();
   const [previewUrl, setPreviewUrl] = useState(null);
 
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       router.push("/");
     }
   });
@@ -153,8 +153,6 @@ export default function Home() {
         onDragOver={handleDragOver}
         onDrop={handleDrop}
       >
-        <Toaster richColors />
-
         {dragEnter && !showFilePreview && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
@@ -272,13 +270,10 @@ export default function Home() {
               <button onClick={() => cancelFileUpload()}>Cancel</button>
               <button
                 onClick={() =>
-                  uploadFiles(
-                    rootDirectory,
-                    files,
+                  uploadFiles(rootDirectory.id, files, {
                     setShowFilePreview,
                     setFiles,
-                    user,
-                  )
+                  })
                 }
               >
                 Upload files
