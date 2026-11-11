@@ -1,46 +1,19 @@
-import supabase from "../../../config/supabaseClient";
-import { createClient } from "@supabase/supabase-js";
+import { makeClient } from "@/app/config/supabaseClient";
 import { cookies } from "next/headers";
-import bcrypt from "bcryptjs";
 
 export async function POST(request) {
   const { email, password } = await request.json();
 
+  if (!email || !password) {
+    return Response.json(
+      { message: "Email and password are required." },
+      { status: 400 },
+    );
+  }
+
   const normalizedEmail = email.trim().toLowerCase();
 
-  const { data, error } = await supabase
-    .from("storeit_users")
-    .select("user_id, password_hash")
-    .eq("email", normalizedEmail)
-    .maybeSingle();
-
-  if (error) {
-    return Response.json(
-      { message: "Could not check email." },
-      { status: 500 },
-    );
-  }
-
-  if (!data) {
-    return Response.json(
-      { message: "Invalid email or password!" },
-      { status: 401 },
-    );
-  }
-
-  const isMatch = await bcrypt.compare(password, data.password_hash);
-
-  if (!isMatch) {
-    return Response.json(
-      { message: "Invalid email or password!" },
-      { status: 401 },
-    );
-  }
-
-  const signInClient = createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_PUBLISHABLE_KEY,
-  );
+  const signInClient = makeClient();
 
   const { data: auth, error: authError } =
     await signInClient.auth.signInWithPassword({
@@ -54,6 +27,18 @@ export async function POST(request) {
       { message: "Invalid email or password!" },
       { status: 401 },
     );
+  }
+
+  const authClient = makeClient(auth.session.access_token);
+
+  const { data: profile, error: profileError } = await authClient
+    .from("storeit_users")
+    .select("username, profile, role")
+    .eq("user_id", auth.user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error("Profile lookup failed:", profileError.message);
   }
 
   const cookieStore = await cookies();
@@ -82,6 +67,6 @@ export async function POST(request) {
   );
 
   return Response.json({
-    user: { id: auth.user.id, email: auth.user.email },
+    user: { id: auth.user.id, email: auth.user.email, profile },
   });
 }

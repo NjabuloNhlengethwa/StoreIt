@@ -1,6 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import supabase from "@/app/config/supabaseClient";
+import { makeClient } from "@/app/config/supabaseClient";
 
 const cookieOptions = {
   httpOnly: true,
@@ -19,7 +18,8 @@ export async function GET() {
   )?.value;
 
   if (accessToken) {
-    const { data, error } = await supabase.auth.getUser(accessToken);
+    const client = makeClient(accessToken);
+    const { data, error } = await client.auth.getUser();
     if (!error && data.user) {
       return Response.json({
         user: { id: data.user.id, email: data.user.email },
@@ -28,32 +28,31 @@ export async function GET() {
   }
 
   if (refreshToken) {
-    const { data, error } = await supabase.auth.refreshSession({
+    const refreshClient = makeClient();
+    const { data, error } = await refreshClient.auth.refreshSession({
       refresh_token: refreshToken,
     });
 
     if (!error && data.session) {
-      cookieStore.set(
-        process.env.SUPABASE_ACC_TKN_STRING,
-        data.session.access_token,
-        {
-          ...cookieOptions,
-          maxAge: data.session.expires_in,
-        },
-      );
-      cookieStore.set(
-        process.env.SUPABASE_REFR_TKN_STRING,
-        data.session.refresh_token,
-        {
-          ...cookieOptions,
-          maxAge: 60 * 60 * 24 * 30,
-        },
-      );
+      cookieStore.set(ACCESS_COOKIE, data.session.access_token, {
+        ...cookieOptions,
+        maxAge: data.session.expires_in,
+      });
+      cookieStore.set(REFRESH_COOKIE, data.session.refresh_token, {
+        ...cookieOptions,
+        maxAge: 60 * 60 * 24 * 30,
+      });
       return Response.json({
-        user: { id: data.user.id, email: data.user.email },
+        user: {
+          id: data.session.user.id,
+          email: data.session.user.email,
+        },
       });
     }
   }
 
+  if (accessToken) cookieStore.delete(ACCESS_COOKIE);
+  if (refreshToken) cookieStore.delete(REFRESH_COOKIE);
+  
   return Response.json({ message: "Not authenticated." }, { status: 401 });
 }

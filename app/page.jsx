@@ -6,7 +6,6 @@ import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useRouter } from "next/navigation";
 import { useApp } from "./context/AppContex";
-import { data } from "motion/react-client";
 
 export default function Login() {
   const router = useRouter();
@@ -15,13 +14,13 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { user, setUser } = useApp();
+  const { user, setUser, loading } = useApp();
 
   useEffect(() => {
-    if (user) {
+    if (!loading && user) {
       router.push("/home");
     }
-  });
+  }, [loading, user, router]);
 
   async function loginUser(e) {
     e.preventDefault();
@@ -38,7 +37,10 @@ export default function Login() {
         return;
       }
 
-      setUser(data);
+      const data = await res.json();
+
+      console.log(data);
+      setUser(data.user);
       router.push("/home");
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
@@ -137,7 +139,6 @@ export default function Login() {
             );
           })}
         </div>
-        <Toaster />
       </main>
     </div>
   );

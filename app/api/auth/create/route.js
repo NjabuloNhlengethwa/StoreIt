@@ -1,13 +1,26 @@
-import supabase from "../../../config/supabaseClient";
-import bcrypt from "bcryptjs";
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseAdmin = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SECRET_KEY,
+  { auth: { persistSession: false, autoRefreshToken: false } },
+);
 
 export async function POST(request) {
   const { email, password } = await request.json();
 
+  if (!email || !password) {
+    return Response.json(
+      { message: "Email and password are required." },
+      { status: 400 },
+    );
+  }
+
   const normalizedEmail = email.trim().toLowerCase();
 
+  // 1. CREATE THE AUTH USER (SUPABASE STORES AND HASHES THE PASSWORD)
   const { data: created, error: createError } =
-    await supabase.auth.admin.createUser({
+    await supabaseAdmin.auth.admin.createUser({
       email: normalizedEmail,
       password,
       email_confirm: true,
@@ -17,13 +30,10 @@ export async function POST(request) {
     return Response.json({ message: createError.message }, { status: 400 });
   }
 
-  const password_hash = await bcrypt.hash(password, 10);
-
+  // 2. CREATE THE APP ROW, LINKED BY THE AUTH USER'S ID
   const user = {
     user_id: created.user.id,
     username: "Njabulo",
-    email: normalizedEmail,
-    password_hash: password_hash,
     profile: {
       first_name: "Njabulo",
       last_name: "Nhlengethwa",
@@ -32,14 +42,15 @@ export async function POST(request) {
     role: "ADMIN",
   };
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("storeit_users")
     .insert(user)
-    .select("user_id, email")
+    .select("user_id, username")
     .single();
 
+  // 3. IF THE ROW FAILS, REMOVE THE AUTH USER SO NOTHING IS HALF-CREATED
   if (error) {
-    await supabase.auth.admin.deleteUser(created.user.id);
+    await supabaseAdmin.auth.admin.deleteUser(created.user.id);
     return Response.json({ message: error.message }, { status: 400 });
   }
 

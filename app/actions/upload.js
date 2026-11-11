@@ -7,18 +7,14 @@ import { v7 } from "uuid";
 export const uploadFiles = async (
   currentDirectory,
   files,
-  setShowFilePreview,
-  setFiles,
-  user,
+  { setShowFilePreview, setFiles, refreshCloud },
 ) => {
   if (files.length === 0) {
     toast.error("No files selected.");
     return;
   }
 
-  // toast.loading("Uploading files...");
-
-  // const toastId = toast.loading("Uploading files...");
+  const toastId = toast.loading("Uploading files...");
 
   const files_info = Array.from(files).map((file) => {
     const uuid = v7();
@@ -47,26 +43,22 @@ export const uploadFiles = async (
   try {
     // 1.
 
-    const res = await fetch("/api/upload/getpresignedurls", {
+    const res = await fetch("/api/upload/get_presigned_urls", {
       method: "PUT",
-      headers: { ContentType: "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ files_info }),
     });
 
     const preSignedUrls = await res.json();
-    // console.log("URLS: ", preSignedUrls);
 
     // 2.
     const UrlsCheckArray = Array.from(preSignedUrls.URLS).flatMap(
       (url, index) => (url.status === "fulfilled" ? [index] : []),
     );
 
-    // console.log("Successful indices: ", UrlsCheckArray);
-
     // 3.
     const r2UploadResponse = await Promise.allSettled(
       UrlsCheckArray.map(async (i) => {
-        // console.log("Successful url : ", preSignedUrls.URLS[i].value);
         const url = preSignedUrls.URLS[i].value;
 
         return await fetch(url, {
@@ -75,8 +67,6 @@ export const uploadFiles = async (
         });
       }),
     );
-
-    // console.log("R2 upload responses : ", r2UploadResponse);
 
     r2UploadResponse;
 
@@ -89,14 +79,13 @@ export const uploadFiles = async (
     // console.log("Successful R2 uploads : ", successfulUploadsArray);
     // 4.
 
-    const dbResponse = await fetch("/api/upload/uploadtodb", {
+    const dbResponse = await fetch("/api/upload/upload_to_db", {
       method: "PUT",
       headers: { ContentType: "application/json" },
       body: JSON.stringify({
         files_info,
         successfulUploadsArray,
         currentDirectory,
-        user
       }),
     });
 
@@ -107,11 +96,12 @@ export const uploadFiles = async (
       throw new Error(data?.error || "Upload failed");
     }
 
-    // toast.success("Files uploaded.", { id: toastId });
-    setFiles([]);
-    setShowFilePreview(false);
+    toast.success("Files uploaded.", { id: toastId });
+    setFiles?.([]);
+    setShowFilePreview?.(false);
+    refreshCloud?.();
   } catch (error) {
     console.error(error);
-    // toast.error(error.message || "Upload failed", { id: toastId });
+    toast.error(error.message || "Upload failed", { id: toastId });
   }
 };
