@@ -2,12 +2,13 @@ name: Deploy StoreIt
 
 on: 
   push: 
-    branches: [Development]
+    branches: [main]
   pull_request:
-    branches: [Development]
+    branches: [main]
 
 jobs: 
   ci:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "testing working flow"
+      - uses: actions/checkout@v4
+      - run: ls
