@@ -33,7 +33,7 @@ export async function POST(request) {
 
   const { data: profile, error: profileError } = await authClient
     .from("storeit_users")
-    .select("username, profile, role")
+    .select("username, profile, role, max_storage")
     .eq("user_id", auth.user.id)
     .maybeSingle();
 

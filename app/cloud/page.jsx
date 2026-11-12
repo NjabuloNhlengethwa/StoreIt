@@ -9,17 +9,22 @@ import { useEffect, useRef, useState } from "react";
 import {
   AudioLines,
   AudioWaveform,
+  Cloud,
+  CloudBackup,
   Delete,
   Download,
   EllipsisVertical,
   File,
   FileArchive,
   Folder,
+  Grid,
   Image,
   Import,
+  List,
   Star,
   StarCheck,
   Trash,
+  Trash2Icon,
   Upload,
   UploadCloud,
   Video,
@@ -30,6 +35,8 @@ import { motion, AnimatePresence } from "framer-motion";
 // ACTIONS IMPORT
 import new_folder from "../actions/new_folder";
 import { uploadFiles } from "../actions/upload";
+import delete_file from "../actions/delete_file";
+import download from "../actions/download";
 
 export default function Home() {
   const {
@@ -38,6 +45,7 @@ export default function Home() {
     router,
     loading,
     rootDirectory,
+    binDirectory,
     currentDirectory,
     setCurrentDirectory,
     setLocalStorageCurrentDirectory,
@@ -202,7 +210,6 @@ export default function Home() {
       };
 
       setLocalStorageCurrentDirectory(NewBreadCrumb);
-      console.log("file type: ", file.type);
     } else showFilePreview(file.file_id);
   };
 
@@ -211,18 +218,51 @@ export default function Home() {
       <div className="cloud_space">
         <div className="side_nav">
           <button
-            className="new_folder"
-            onClick={() => setNewFolderOverlay(true)}
+            className="bin_button"
+            onClick={() => setCurrentDirectory([rootDirectory])}
           >
-            <Folder size={20} strokeWidth={2.5} />
-            New Folder
+            <Cloud /> My Cloud
           </button>
-          <button
+
+          {currentDirectory[currentDirectory.length - 1].id !==
+            binDirectory.id && (
+            <button
+              className="new_folder"
+              onClick={() => setNewFolderOverlay(true)}
+            >
+              <Folder size={20} strokeWidth={2.5} />
+              New Folder
+            </button>
+          )}
+          {/* <button
             className="reset_directory"
             onClick={() => setCurrentDirectory([rootDirectory])}
           >
             Reset
+          </button> */}
+
+          <div className="starred_files">
+            <p>
+              <StarCheck />
+              Lorem ipsum
+            </p>
+            <p>
+              <StarCheck />
+              Lorem ipsum
+            </p>
+            <p>
+              <StarCheck />
+              Lorem ipsum
+            </p>
+          </div>
+
+          <button
+            className="bin_button"
+            onClick={() => setCurrentDirectory([binDirectory])}
+          >
+            <Trash2Icon /> Bin
           </button>
+
           {newFolderOverlay && (
             <motion.div
               initial={{ opacity: 0, x: "-50%", y: "-50%" }}
@@ -278,7 +318,16 @@ export default function Home() {
                 </span>
               ))}
             </div>
-            <div>Sort buttons </div>
+            <div className="sort_buttons">
+              <button>
+                <List size={15} strokeWidth={3} />
+                List
+              </button>
+              <button>
+                <Grid ize={15} />
+                Grid
+              </button>
+            </div>
           </div>
 
           <div
@@ -320,23 +369,47 @@ export default function Home() {
                 </motion.div>
               )}
 
-              {filesLoaded && displayFiles.length === 0 && (
-                <motion.div
-                  key="empty"
-                  initial={{ opacity: 0 }}
-                  animate={{
-                    opacity: 1,
-                    transition: {
-                      duration: 0.25,
-                      ease: "easeInOut",
-                      delay: 1,
-                    },
-                  }}
-                  exit={{ opacity: 0 }}
-                >
-                  <h2 className="no_files">This folder is empty.</h2>
-                </motion.div>
-              )}
+              {filesLoaded &&
+                displayFiles.length === 0 &&
+                currentDirectory[currentDirectory.length - 1].id !==
+                  binDirectory.id && (
+                  <motion.div
+                    key="empty"
+                    initial={{ opacity: 0 }}
+                    animate={{
+                      opacity: 1,
+                      transition: {
+                        duration: 0.25,
+                        ease: "easeInOut",
+                        delay: 1,
+                      },
+                    }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <h2 className="no_files">This folder is empty.</h2>
+                  </motion.div>
+                )}
+
+              {filesLoaded &&
+                displayFiles.length === 0 &&
+                currentDirectory[currentDirectory.length - 1].id ===
+                  binDirectory.id && (
+                  <motion.div
+                    key="empty"
+                    initial={{ opacity: 0 }}
+                    animate={{
+                      opacity: 1,
+                      transition: {
+                        duration: 0.25,
+                        ease: "easeInOut",
+                        delay: 1,
+                      },
+                    }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <h2 className="no_files">Nothing in the bin.</h2>
+                  </motion.div>
+                )}
 
               {filesLoaded &&
                 displayFiles.map((file, index) => (
@@ -359,8 +432,8 @@ export default function Home() {
                     }}
                     exit={{
                       opacity: 0,
-                      x: 40,
-                      scale: 0.9,
+                      x: 0,
+                      scale: 0,
                       transition: {
                         duration: 0.25,
                         ease: "easeInOut",
@@ -390,13 +463,22 @@ export default function Home() {
                           className="item_options_pop_up"
                           onMouseLeave={() => setShowItemOptions("")}
                         >
-                          <div>
+                          <div
+                            onClick={() =>
+                              delete_file(file.file_id, refreshCloud)
+                            }
+                          >
                             <Trash /> <p>Delete</p>
                           </div>
-
-                          <div>
-                            <Download /> <p>Download</p>
-                          </div>
+                          {file.file_type !== "folder" && (
+                            <div
+                              onClick={() =>
+                                download(file.file_id, file.file_name)
+                              }
+                            >
+                              <Download /> <p>Download</p>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>

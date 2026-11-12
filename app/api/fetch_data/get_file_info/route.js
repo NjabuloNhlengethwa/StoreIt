@@ -34,7 +34,11 @@ export async function POST(request) {
     const { data, error } = await client
       .from("storeit")
       .select(requiredFields)
-      .match({ parent_id: currentDirectory, user_id: authData.user.id })
+      .match({
+        parent_id: currentDirectory,
+        user_id: authData.user.id,
+        marked_for_deletion: false,
+      })
       .is("deleted_at", null);
 
     if (error) {

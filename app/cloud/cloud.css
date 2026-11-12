@@ -61,8 +61,22 @@
             transform: scale(0.98);
         }
     }
+}
 
-
+.bin_button {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--background);
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--text_primary);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    display: flex;
+    font-size: 20px;
+    gap: 5px;
 }
 
 .new_folder_overlay {
@@ -170,6 +184,36 @@
     }
 }
 
+.sort_buttons {
+    display: flex;
+    gap: 10px;
+    background-color: var(--background);
+    padding: 5px;
+    border-radius: 10px;
+
+    &>button {
+        color: var(--text_primary);
+        background-color: var(--background);
+        border-radius: 5px;
+        border: none;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        transition: all 0.2s ease-in;
+    }
+
+    &>button:hover {
+        background-color: var(--accent);
+    }
+
+
+
+    .active {}
+}
+
 .folder_file_display {
     box-sizing: border-box;
     position: relative;
@@ -182,7 +226,7 @@
     padding: 20px;
     border-radius: 20px 0 0 20px;
     background-color: var(--dark_background);
-    
+
     .no_files {
         box-sizing: border-box;
         position: absolute;

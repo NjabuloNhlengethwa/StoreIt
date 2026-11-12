@@ -1,4 +1,5 @@
-.background_accent1, .background_accent2 {
+.background_accent1,
+.background_accent2 {
     --background_accent_size: 200px;
     background-color: var(--teal_highlight);
     width: var(--background_accent_size);
@@ -9,7 +10,7 @@
     position: absolute;
 }
 
-.background_accent1{
+.background_accent1 {
     top: 10px;
     left: 10px;
 }
@@ -31,6 +32,7 @@
     justify-content: space-between;
     align-items: center;
     transition: all 1s ease-in-out;
+    position: relative;
 
     &>p {
         display: inline;
@@ -57,7 +59,6 @@
         transition: all 0.3s ease-in;
         align-items: center;
         gap: 10px;
-        /* min-width: 150px; */
         text-align: center;
 
         &>p {
@@ -66,7 +67,7 @@
             font-weight: 400;
             margin: auto 0;
             color: var(--text_primary);
-            padding: 10 10px;
+            padding: 0 10px;
         }
     }
 
@@ -81,6 +82,68 @@
     .login_button:hover {
         box-shadow: 0 0 0 2px var(--teal_highlight);
     }
+}
+
+.profile_menu {
+    position: relative;
+}
+
+.nav_pop_up {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 100;
+    min-width: 200px;
+    background-color: var(--background);
+    padding: 10px;
+    font-family: var(--font-display);
+    color: var(--text_primary);
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.95);
+    transform-origin: top right;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.nav_pop_up.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.pop_up_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--main);
+    color: var(--text_primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    padding: 8px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pop_up_item:hover {
+    box-shadow: 0 0 0 2px var(--teal_highlight);
+    transform: translateY(-1px);
+}
+
+.pop_up_item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--teal_highlight);
 }
 
 .nav_links {

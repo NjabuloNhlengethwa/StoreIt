@@ -33,13 +33,13 @@ export async function POST(request) {
   // 2. CREATE THE APP ROW, LINKED BY THE AUTH USER'S ID
   const user = {
     user_id: created.user.id,
-    username: "Njabulo",
+    username: "John",
     profile: {
-      first_name: "Njabulo",
-      last_name: "Nhlengethwa",
+      first_name: "John",
+      last_name: "Doe",
       avatar_url: "https://api.dicebear.com/10.x/critters/svg",
     },
-    role: "ADMIN",
+    role: "USER",
   };
 
   const { data, error } = await supabaseAdmin

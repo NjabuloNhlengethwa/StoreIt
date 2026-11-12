@@ -4,7 +4,6 @@ import "./home_page.css";
 import { useEffect, useRef, useState } from "react";
 import { Folder, FolderArchive, Upload, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { div, p } from "motion/react-client";
 
 import { toast } from "sonner";
 
@@ -22,14 +21,24 @@ import Image from "next/image";
 export default function Home() {
   // DATA USESTATE
   const [files, setFiles] = useState([]);
-  const { convertByte, user, router, rootDirectory, loading } = useApp();
+  const {
+    convertByte,
+    user,
+    router,
+    rootDirectory,
+    loading,
+    getStorageUsed,
+    maxCloudStorageSize,
+    sizeOfFilesInDB,
+  } = useApp();
   const [previewUrl, setPreviewUrl] = useState(null);
 
   useEffect(() => {
     if (!loading && !user) {
       router.push("/");
     }
-  });
+  }, [loading, user, router]);
+
   // OVERLAYS USESTATES
   const [dragEnter, setDragEnter] = useState(false);
   const [showFilePreview, setShowFilePreview] = useState(false);
@@ -58,15 +67,8 @@ export default function Home() {
     e.preventDefault();
     dragCounter.current = 0;
     setDragEnter(false);
-    // console.log(e.dataTransfer.files);
 
     var newUploadedFiles = Array.from(e.dataTransfer.files).map((file) => file);
-
-    // DON'T FORGET THIS FOR PREVIEWING LATER
-    // <img src={URL.createObjectURL(f.file)} />
-
-    // OUKAY CHECK IF THE NEW FIELS ARRAY HAS FILES
-    // THAT HAVE ALREADY BEEN UPLOADED
 
     const verifyFileLimit = Array.from(newUploadedFiles).reduce(
       (acc, file) => acc + file.size,
@@ -85,11 +87,8 @@ export default function Home() {
       );
     });
 
-    // console.log("fILES THAT ARE ALREADY ADDED : " + fileAlreadyLoaded);
-
     // REMOVE THE FILES FROM THE NEW FILE ARRAY
     // THEN STORE THOSE FILES TO SHOW IN THE TOAST ERROR
-
     const newFilteredFiles = newUploadedFiles.filter((file) => {
       if (fileAlreadyLoaded.includes(file)) {
         toast.error(`${file.name} was already added.`);
@@ -98,20 +97,16 @@ export default function Home() {
       return true;
     });
 
-    // console.log("NEW FILTERED FILED : " + newFilteredFiles);
-
     setFiles((prev) => [...prev, ...newFilteredFiles]);
 
     setShowFilePreview(true);
 
-    if (files.length === 0) {
+    if (files.length === 0 && newFilteredFiles.length > 0) {
       previewFile(newFilteredFiles[0]);
     }
   };
 
   const handleButtonUpload = (e) => {
-    console.log(e.target.files);
-
     setFiles((prev) => [...prev, ...e.target.files]);
 
     setShowFilePreview(true);
@@ -145,6 +140,26 @@ export default function Home() {
     });
   };
 
+  const handleUpload = async () => {
+    const uploadSize = files.reduce((acc, file) => acc + file.size, 0);
+    const remaining = maxCloudStorageSize - sizeOfFilesInDB;
+
+    if (uploadSize > remaining) {
+      toast.error(
+        `Not enough storage. You're uploading ${convertByte(uploadSize)} but only have ${convertByte(Math.max(remaining, 0))} left.`,
+      );
+      return;
+    }
+
+    try {
+      await uploadFiles(rootDirectory.id, files, {
+        setShowFilePreview,
+        setFiles,
+      });
+    } finally {
+      getStorageUsed();
+    }
+  };
   return (
     <AnimatePresence>
       <div
@@ -177,7 +192,7 @@ export default function Home() {
           >
             <div>
               <Folder size={30} />
-              <span>Upload files to - {"folder name"}</span>
+              <span>Upload files to - {rootDirectory.name}</span>
             </div>
             <div className="file_container">
               <div className="file_info_display">
@@ -268,16 +283,7 @@ export default function Home() {
               </div>
 
               <button onClick={() => cancelFileUpload()}>Cancel</button>
-              <button
-                onClick={() =>
-                  uploadFiles(rootDirectory.id, files, {
-                    setShowFilePreview,
-                    setFiles,
-                  })
-                }
-              >
-                Upload files
-              </button>
+              <button onClick={handleUpload}>Upload files</button>
             </div>
           </motion.div>
         )}

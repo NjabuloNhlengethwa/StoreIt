@@ -1,9 +1,14 @@
 import { cookies } from "next/headers";
-import { makeClient } from "../../../config/supabaseClient";
+import { makeClient } from "@/app/config/supabaseClient";
+import { s3, DeleteObjectCommand } from "@/app/config/cloudflareR2Client";
 
 export async function DELETE(request) {
   try {
     const { file_id } = await request.json();
+
+    if (!file_id) {
+      return Response.json({ message: "Missing file id." }, { status: 400 });
+    }
 
     const cookieStore = await cookies();
     const accessToken = cookieStore.get(
@@ -24,25 +29,32 @@ export async function DELETE(request) {
       return Response.json({ message: "Not authenticated." }, { status: 401 });
     }
 
-    if (!currentDirectory) {
-      return Response.json({ message: "Missing directory." }, { status: 400 });
-    }
+    const deleteFileResponse = await s3.send(
+      new DeleteObjectCommand({
+        Bucket: process.env.R2_BUCKET,
+        Key: file_id,
+      }),
+    );
 
-    const requiredFields =
-      "file_id, type, file_size, file_type, file_name, created_at, is_starred";
+    if (deleteFileResponse.$metadata.httpStatusCode !== 204) {
+      return Response.json({
+        message: "Could not delete file. Please try again.",
+        status: 500,
+      });
+    }
 
     const { data, error } = await client
       .from("storeit")
-      .select(requiredFields)
-      .match({ parent_id: currentDirectory, user_id: authData.user.id })
-      .is("deleted_at", null);
+      .delete()
+      .eq("file_id", file_id)
+      .select();
 
     if (error) {
       throw error;
     }
 
     return Response.json({
-      message: "Files retrieved successfully.",
+      message: "File deleted successfully.",
       response: data,
     });
   } catch (error) {

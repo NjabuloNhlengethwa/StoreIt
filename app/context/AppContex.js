@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const AppContext = createContext(null);
 
@@ -10,15 +11,21 @@ const rootDirectory = {
   name: "My Cloud",
 };
 
+const binDirectory = {
+  id: "4f9c8803-3958-428e-bdfa-c00a838d8424",
+  name: "Bin",
+};
+
 export function AppProvider({ children }) {
-  const [sizeOfFilesInDB, setSizeOfFilesInDB] = useState(10737418240);
-  const maxCloudStorageSize = 1024 * 1024 * 1024 * 100;
+  const [sizeOfFilesInDB, setSizeOfFilesInDB] = useState(0);
   const [currentDirectory, setCurrentDirectory] = useState([rootDirectory]);
 
   // LOGIN STATE, KEPT IN MEMORY
   const [user, setUser] = useState(null);
   // TRUE UNTIL THE FIRST /api/auth/me CHECK HAS FINISHED
   const [loading, setLoading] = useState(true);
+
+  const maxCloudStorageSize = user?.profile?.max_storage ?? 0;
 
   const router = useRouter();
 
@@ -31,14 +38,33 @@ export function AppProvider({ children }) {
       const index = list.findIndex((dir) => dir.id === breadcrumb.id);
 
       const next =
-        index === -1
-          ? [...list, breadcrumb]
-          : list.slice(0, index + 1); // navigate back
+        index === -1 ? [...list, breadcrumb] : list.slice(0, index + 1); // navigate back
 
       localStorage.setItem("currentDirectory", JSON.stringify(next));
       return next;
     });
   };
+
+  // THE SERVER READS THE USER FROM THE AUTH COOKIE, SO NO USER ID IS SENT.
+  // EXPECTS A RESPONSE LIKE { used: <bytes> }
+  async function getStorageUsed() {
+    try {
+      const res = await fetch("/api/fetch_data/get_storage_used", {
+        method: "GET",
+        cache: "no-store",
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.message || "Couldn't fetch storage used.");
+      }
+
+      setSizeOfFilesInDB(data.used ?? 0);
+    } catch (error) {
+      toast.error(error.message || "Couldn't fetch storage used.");
+    }
+  }
 
   useEffect(() => {
     async function checkLogin() {
@@ -47,6 +73,8 @@ export function AppProvider({ children }) {
         if (res.ok) {
           const data = await res.json();
           setUser(data.user ?? null);
+
+          if (data.user) getStorageUsed();
         } else {
           setUser(null);
         }
@@ -68,7 +96,8 @@ export function AppProvider({ children }) {
     await fetch("/api/auth/logout", { method: "POST" });
 
     localStorage.removeItem("currentDirectory");
-    setCurrentDirectory(rootDirectory);
+    setCurrentDirectory([rootDirectory]);
+    setSizeOfFilesInDB(0);
     setUser(null);
 
     router.push("/");
@@ -94,9 +123,11 @@ export function AppProvider({ children }) {
       value={{
         sizeOfFilesInDB,
         setSizeOfFilesInDB,
+        getStorageUsed,
         maxCloudStorageSize,
         convertByte,
         rootDirectory,
+        binDirectory,
         currentDirectory,
         setCurrentDirectory,
         setLocalStorageCurrentDirectory,
