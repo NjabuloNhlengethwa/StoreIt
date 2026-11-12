@@ -1,0 +1,13 @@
+name: Deploy StoreIt
+
+on: 
+  push: 
+    branches: [Development]
+  pull_request:
+    branches: [Development]
+
+jobs: 
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "testing working flow"
