@@ -3,6 +3,7 @@
 import "./cloud.css";
 // COMPONENTS IMPORT
 import { toast } from "sonner";
+import Image from "next/image";
 import StorageBar from "../components/StorageBar";
 import { useApp } from "../context/AppContex";
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +19,7 @@ import {
   FileArchive,
   Folder,
   Grid,
-  Image,
+  Image as ImageIcon,
   Import,
   List,
   Star,
@@ -37,6 +38,7 @@ import new_folder from "../actions/new_folder";
 import { uploadFiles } from "../actions/upload";
 import delete_file from "../actions/delete_file";
 import download from "../actions/download";
+import get_preview_url from "../actions/get_preview_url";
 
 export default function Home() {
   const {
@@ -57,6 +59,8 @@ export default function Home() {
 
   const [newFolderName, setNewFolderName] = useState("New Folder");
   const [newFolderOverlay, setNewFolderOverlay] = useState(false);
+
+  const [preview, setPreview] = useState(null); // { url, kind, id, name, size, date }
 
   const [dragEnter, setDragEnter] = useState(false);
 
@@ -135,7 +139,7 @@ export default function Home() {
     const [type, subtype] = file_type.split("/");
 
     if (type === "image") {
-      return <Image alt="" />;
+      return <ImageIcon />;
     }
     if (type === "audio") {
       return <AudioWaveform />;
@@ -154,9 +158,6 @@ export default function Home() {
     }
 
     return <File />;
-  };
-  const showFilePreview = (file_id) => {
-    console.log("file id: ", file_id);
   };
 
   const handleDragEnter = (e) => {
@@ -202,15 +203,34 @@ export default function Home() {
     );
   };
 
+  const PREVIEWABLE_KINDS = ["image", "audio", "video"];
+
   const file_type_check = (file) => {
-    if (file.type === "folder") {
-      const NewBreadCrumb = {
+    if (file.file_type === "folder") {
+      setLocalStorageCurrentDirectory({
         name: file.file_name,
         id: file.file_id,
-      };
+      });
+      return;
+    }
 
-      setLocalStorageCurrentDirectory(NewBreadCrumb);
-    } else showFilePreview(file.file_id);
+    const kind = file.file_type.split("/")[0];
+
+    if (!PREVIEWABLE_KINDS.includes(kind)) {
+      toast.info("Preview is only available for images, audio and video.");
+      return;
+    }
+
+    get_preview_url(file.file_id, (url) =>
+      setPreview({
+        url,
+        kind,
+        id: file.file_id,
+        name: file.file_name,
+        size: file.file_size,
+        date: file.created_at,
+      }),
+    );
   };
 
   return (
@@ -494,6 +514,100 @@ export default function Home() {
                 ))}
             </AnimatePresence>
           </div>
+
+          <AnimatePresence>
+            {preview && (
+              <motion.div
+                key="preview"
+                className="preview_backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setPreview(null)}
+              >
+                <motion.div
+                  className="preview_panel"
+                  initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="preview_header">
+                    <div className="preview_badge">
+                      {(preview.name.split(".").pop() || "FILE")
+                        .toUpperCase()
+                        .slice(0, 4)}
+                    </div>
+                    <div className="preview_title">
+                      <h3>{preview.name}</h3>
+                      <p>
+                        {preview.size != null ? convertByte(preview.size) : "—"}{" "}
+                        •{" "}
+                        {new Date(preview.date).toLocaleDateString(undefined, {
+                          month: "short",
+                          day: "numeric",
+                        })}
+                      </p>
+                    </div>
+                    <button
+                      className="preview_close"
+                      onClick={() => setPreview(null)}
+                    >
+                      <X size={22} />
+                    </button>
+                  </div>
+
+                  <div className="preview_body">
+                    {preview.kind === "image" && (
+                      <Image
+                        src={preview.url}
+                        alt={preview.name}
+                        width={900}
+                        height={500}
+                        unoptimized
+                      />
+                    )}
+                    {preview.kind === "audio" && (
+                      <audio
+                        key={preview.url}
+                        src={preview.url}
+                        controls
+                        autoPlay
+                      />
+                    )}
+                    {preview.kind === "video" && (
+                      <video
+                        key={preview.url}
+                        src={preview.url}
+                        controls
+                        autoPlay
+                      />
+                    )}
+                  </div>
+
+                  <div className="preview_footer">
+                    <button
+                      className="preview_delete"
+                      onClick={() => {
+                        delete_file(preview.id, refreshCloud);
+                        setPreview(null);
+                      }}
+                    >
+                      Delete
+                    </button>
+                    <button
+                      className="preview_download"
+                      onClick={() => download(preview.id, preview.name)}
+                    >
+                      Download
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
