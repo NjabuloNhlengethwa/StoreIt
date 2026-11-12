@@ -1,12 +1,16 @@
-name: Deploy StoreIt
+name: CI
 
-on: 
-  push: 
-    branches: [Development]
+on:
+  push:
+    branches: [main, Staging]
   pull_request:
-    branches: [Development]
+    branches: [main, Staging]
 
-jobs: 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
@@ -14,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
