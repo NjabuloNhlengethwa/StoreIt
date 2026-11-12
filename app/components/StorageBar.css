@@ -1,0 +1,34 @@
+.used_storage {
+    background-color: var(--background);
+    border: 2px solid var(--teal_highlight);
+    width: 100%;
+    height: 80px;
+    padding: 0 20px;
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    &>p {
+        font-family: var(--font-body);
+        color: var(--text_primary);
+    }
+
+    &>p>span {
+        font-family: var(--font-body);
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .storage_bar {
+        background-color: var(--dark);
+        width: 100%;
+        height: 10px;
+        border-radius: 20px;
+        overflow: hidden;
+
+        &>div {
+            background-color: var(--accent);
+            border-radius: 20px;
+            height: 100%;
+        }
+    }
+}
