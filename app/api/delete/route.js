@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
-import { makeClient } from "@/app/config/supabaseClient";
-import { s3, DeleteObjectCommand } from "@/app/config/cloudflareR2Client";
+import { makeClient } from "@/lib/supabaseClient";
+import { s3, DeleteObjectCommand } from "@/lib/cloudflareR2Client";
 
 export async function DELETE(request) {
   try {

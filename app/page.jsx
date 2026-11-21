@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useRouter } from "next/navigation";
-import { useApp } from "./context/AppContex";
+import { useApp } from "@/lib/context/AppContex";
 
 export default function Login() {
   const router = useRouter();

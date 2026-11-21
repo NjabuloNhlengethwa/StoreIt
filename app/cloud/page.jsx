@@ -4,8 +4,8 @@ import "./cloud.css";
 // COMPONENTS IMPORT
 import { toast } from "sonner";
 import Image from "next/image";
-import StorageBar from "../components/StorageBar";
-import { useApp } from "../context/AppContex";
+import StorageBar from "@/components/StorageBar";
+import { useApp } from "@/lib/context/AppContex";
 import { useEffect, useRef, useState } from "react";
 import {
   AudioLines,
@@ -34,11 +34,11 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 // ACTIONS IMPORT
-import new_folder from "../actions/new_folder";
-import { uploadFiles } from "../actions/upload";
-import delete_file from "../actions/delete_file";
-import download from "../actions/download";
-import get_preview_url from "../actions/get_preview_url";
+import new_folder from "@/lib/api/new_folder";
+import { uploadFiles } from "@/lib/api/upload";
+import delete_file from "@/lib/api/delete_file";
+import download from "@/lib/api/download";
+import get_preview_url from "@/lib/api/get_preview_url";
 
 export default function Home() {
   const {

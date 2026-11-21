@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { makeClient } from "../../../config/supabaseClient";
+import { makeClient } from "@/lib/supabaseClient";
 
 export async function POST(request) {
   try {

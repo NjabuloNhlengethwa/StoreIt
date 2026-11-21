@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
-import { makeClient } from "../../../config/supabaseClient";
-import { s3, GetObjectCommand } from "@/app/config/cloudflareR2Client";
+import { makeClient } from "@/lib/supabaseClient";
+import { s3, GetObjectCommand } from "@/lib/cloudflareR2Client";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export async function POST(request) {

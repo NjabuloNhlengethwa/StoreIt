@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { makeClient } from "@/app/config/supabaseClient";
+import { makeClient } from "@/lib/supabaseClient";
 
 const ACCESS_COOKIE = process.env.SUPABASE_ACC_TKN_STRING;
 const REFRESH_COOKIE = process.env.SUPABASE_REFR_TKN_STRING;
