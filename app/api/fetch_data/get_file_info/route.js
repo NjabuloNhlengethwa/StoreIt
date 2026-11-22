@@ -1,9 +1,11 @@
 import { cookies } from "next/headers";
-import { makeClient } from "../../../config/supabaseClient";
+import { makeClient } from "@/lib/supabaseClient";
 
 export async function POST(request) {
   try {
     const { currentDirectory } = await request.json();
+
+    const bin = "4f9c8803-3958-428e-bdfa-c00a838d8424";
 
     const cookieStore = await cookies();
     const accessToken = cookieStore.get(
@@ -31,15 +33,19 @@ export async function POST(request) {
     const requiredFields =
       "file_id, type, file_size, file_type, file_name, created_at, is_starred";
 
+    const matchFields = {
+      user_id: authData.user.id,
+      marked_for_deletion: currentDirectory === bin,
+    };
+
+    if (currentDirectory !== bin) {
+      matchFields.parent_id = currentDirectory;
+    }
+
     const { data, error } = await client
       .from("storeit")
       .select(requiredFields)
-      .match({
-        parent_id: currentDirectory,
-        user_id: authData.user.id,
-        marked_for_deletion: false,
-      })
-      .is("deleted_at", null);
+      .match(matchFields);
 
     if (error) {
       throw error;

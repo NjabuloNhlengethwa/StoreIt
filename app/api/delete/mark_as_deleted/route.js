@@ -1,10 +1,13 @@
 import { cookies } from "next/headers";
-import { makeClient } from "@/app/config/supabaseClient";
-import { s3, DeleteObjectCommand } from "@/app/config/cloudflareR2Client";
+import { makeClient } from "@/lib/supabaseClient";
+import { s3, DeleteObjectCommand } from "@/lib/cloudflareR2Client";
 
-export async function DELETE(request) {
+export async function PATCH(request) {
   try {
     const { file_id } = await request.json();
+
+    // THIS ONLY MOVES FILES TO THE BIN
+    // NOT FOLDERS GANG
 
     if (!file_id) {
       return Response.json({ message: "Missing file id." }, { status: 400 });
@@ -15,7 +18,6 @@ export async function DELETE(request) {
       process.env.SUPABASE_ACC_TKN_STRING,
     )?.value;
 
-    // NO TOKEN MEANS NOT LOGGED IN (OR THE TOKEN EXPIRED)
     if (!accessToken) {
       return Response.json({ message: "Not authenticated." }, { status: 401 });
     }
@@ -29,33 +31,19 @@ export async function DELETE(request) {
       return Response.json({ message: "Not authenticated." }, { status: 401 });
     }
 
-    const deleteFileResponse = await s3.send(
-      new DeleteObjectCommand({
-        Bucket: process.env.R2_BUCKET,
-        Key: file_id,
-      }),
-    );
-
-    if (deleteFileResponse.$metadata.httpStatusCode !== 204) {
-      return Response.json({
-        message: "Could not delete file. Please try again.",
-        status: 500,
-      });
-    }
-
-    const { data, error } = await client
+    const { new_data, new_error } = await client
       .from("storeit")
-      .delete()
-      .eq("file_id", file_id)
+      .update({ marked_for_deletion: true })
+      .match({ file_id: file_id, user_id: authData.user.id })
       .select();
 
-    if (error) {
+    if (new_error) {
       throw error;
     }
 
     return Response.json({
-      message: "File deleted successfully.",
-      response: data,
+      message: "File moved to the bin.",
+      response: new_data,
     });
   } catch (error) {
     return Response.json(

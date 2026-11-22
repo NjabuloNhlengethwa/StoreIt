@@ -11,10 +11,12 @@ import {
   Settings,
   LogOut,
   FileQuestionMarkIcon,
+  Search,
 } from "lucide-react";
 
-import { useApp } from "../context/AppContex";
+import { useApp } from "../lib/context/AppContex";
 import Image from "next/image";
+import SearchOverlay from "./SearchOverlay";
 
 const links = [
   { href: "/home", label: "Home", icon: <Home size="20px" /> },
@@ -27,6 +29,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const pathname = usePathname();
+  const [toggleOverlay, settoggleOverlay] = useState(false);
 
   const { user, logout } = useApp();
 
@@ -51,7 +54,6 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  console.log(user);
 
   const handleLogout = () => {
     setMenuOpen(false);
@@ -83,6 +85,11 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <div className="nav_link" onClick={() => settoggleOverlay(true)}>
+              <span>
+                <Search /> Search
+              </span>
+            </div>
           </nav>
         )}
 
@@ -138,6 +145,7 @@ export default function Navbar() {
             </button>
           )}
         </div>
+        {toggleOverlay && <SearchOverlay settoggleOverlay={settoggleOverlay} />}
       </div>
     </>
   );

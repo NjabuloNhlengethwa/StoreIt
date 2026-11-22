@@ -2,7 +2,7 @@ import {
   s3,
   GetObjectCommand,
   getSignedUrl,
-} from "../../../config/cloudflareR2Client";
+} from "@/lib/cloudflareR2Client";
 
 export async function POST(request) {
   try {

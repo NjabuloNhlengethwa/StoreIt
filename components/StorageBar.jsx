@@ -1,6 +1,6 @@
 import "./StorageBar.css";
 
-import { useApp } from "../context/AppContex";
+import { useApp } from "../lib/context/AppContex";
 
 export default function StorageBar() {
   const { maxCloudStorageSize, sizeOfFilesInDB, convertByte, user } = useApp();

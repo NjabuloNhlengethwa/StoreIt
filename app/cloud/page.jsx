@@ -4,10 +4,11 @@ import "./cloud.css";
 // COMPONENTS IMPORT
 import { toast } from "sonner";
 import Image from "next/image";
-import StorageBar from "../components/StorageBar";
-import { useApp } from "../context/AppContex";
+import StorageBar from "@/components/StorageBar";
+import { useApp } from "@/lib/context/AppContex";
 import { useEffect, useRef, useState } from "react";
 import {
+  ArchiveRestore,
   AudioLines,
   AudioWaveform,
   Cloud,
@@ -34,11 +35,11 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 // ACTIONS IMPORT
-import new_folder from "../actions/new_folder";
-import { uploadFiles } from "../actions/upload";
-import delete_file from "../actions/delete_file";
-import download from "../actions/download";
-import get_preview_url from "../actions/get_preview_url";
+import new_folder from "@/lib/api/new_folder";
+import { uploadFiles } from "@/lib/api/upload";
+import delete_file from "@/lib/api/delete_file";
+import download from "@/lib/api/download";
+import get_preview_url from "@/lib/api/get_preview_url";
 
 export default function Home() {
   const {
@@ -135,7 +136,6 @@ export default function Home() {
   };
 
   const fileTypeIcon = (file_type) => {
-    // console.log(file_type)
     const [type, subtype] = file_type.split("/");
 
     if (type === "image") {
@@ -182,7 +182,6 @@ export default function Home() {
     e.preventDefault();
     dragCounter.current = 0;
     setDragEnter(false);
-    // console.log(e.dataTransfer.files);
 
     var newUploadedFiles = Array.from(e.dataTransfer.files).map((file) => file);
 
@@ -231,6 +230,15 @@ export default function Home() {
         date: file.created_at,
       }),
     );
+  };
+
+  const truncateFileName = (fileName, max = 30) => {
+    const lastDot = fileName.lastIndexOf(".");
+    const hasExt = lastDot > 0;
+    const base = hasExt ? fileName.slice(0, lastDot) : fileName;
+    const ext = hasExt ? fileName.slice(lastDot) : "";
+    const truncated = base.slice(0, max) + (base.length > max ? "…" : "");
+    return truncated + ext;
   };
 
   return (
@@ -463,7 +471,7 @@ export default function Home() {
                   >
                     <div>
                       {fileTypeIcon(file.file_type)}
-                      {file.file_name}
+                      {truncateFileName(file.file_name)}
                     </div>
                     <div>
                       {file.file_type === "folder" || file.file_size == null
@@ -478,29 +486,64 @@ export default function Home() {
                       }}
                     >
                       <EllipsisVertical size={20} />
-                      {showItemOptions === file.file_id && (
-                        <div
-                          className="item_options_pop_up"
-                          onMouseLeave={() => setShowItemOptions("")}
-                        >
-                          <div
-                            onClick={() =>
-                              delete_file(file.file_id, refreshCloud)
-                            }
+                      <AnimatePresence>
+                        {showItemOptions === file.file_id && (
+                          <motion.div
+                            key={file.file_id}
+                            initial={{ opacity: 0, scale: 0.5 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.5 }}
+                            transition={{ duration: 0.2 }}
+                            className="item_options_pop_up"
+                            onMouseLeave={() => setShowItemOptions("")}
                           >
-                            <Trash /> <p>Delete</p>
-                          </div>
-                          {file.file_type !== "folder" && (
-                            <div
-                              onClick={() =>
-                                download(file.file_id, file.file_name)
-                              }
-                            >
-                              <Download /> <p>Download</p>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                            {currentDirectory[currentDirectory.length - 1]
+                              .id !== binDirectory.id && (
+                              <>
+                                <div
+                                  onClick={() =>
+                                    delete_file(file.file_id, refreshCloud)
+                                  }
+                                >
+                                  <Trash /> <p>Delete</p>
+                                </div>
+                                {file.file_type !== "folder" &&
+                                  currentDirectory[currentDirectory.length - 1]
+                                    .id !== binDirectory.id && (
+                                    <div
+                                      onClick={() =>
+                                        download(file.file_id, file.file_name)
+                                      }
+                                    >
+                                      <Download /> <p>Download</p>
+                                    </div>
+                                  )}
+                              </>
+                            )}
+
+                            {file.file_type !== "folder" &&
+                              currentDirectory[currentDirectory.length - 1]
+                                .id === binDirectory.id && (
+                                <>
+                                  <div
+                                    onClick={() =>
+                                      console.log(file.file_id, refreshCloud)
+                                    }
+                                  >
+                                    <Trash /> <p>Delete</p>
+                                  </div>
+                                  <div
+                                    onClick={() =>
+                                      console.log(file.file_id, file.file_name)
+                                    }
+                                  >
+                                    <ArchiveRestore /> <p>Restore</p>
+                                  </div>
+                                </>
+                              )}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     <div>
@@ -574,7 +617,7 @@ export default function Home() {
                         key={preview.url}
                         src={preview.url}
                         controls
-                        autoPlay
+                        // autoPlay
                       />
                     )}
                     {preview.kind === "video" && (
@@ -582,7 +625,7 @@ export default function Home() {
                         key={preview.url}
                         src={preview.url}
                         controls
-                        autoPlay
+                        // autoPlay
                       />
                     )}
                   </div>
@@ -591,18 +634,21 @@ export default function Home() {
                     <button
                       className="preview_delete"
                       onClick={() => {
-                        delete_file(preview.id, refreshCloud);
+                        console.log(preview.id, refreshCloud);
                         setPreview(null);
                       }}
                     >
                       Delete
                     </button>
-                    <button
-                      className="preview_download"
-                      onClick={() => download(preview.id, preview.name)}
-                    >
-                      Download
-                    </button>
+                    {currentDirectory[currentDirectory.length - 1].id !==
+                      binDirectory.id && (
+                      <button
+                        className="preview_download"
+                        onClick={() => download(preview.id, preview.name)}
+                      >
+                        Download
+                      </button>
+                    )}
                   </div>
                 </motion.div>
               </motion.div>

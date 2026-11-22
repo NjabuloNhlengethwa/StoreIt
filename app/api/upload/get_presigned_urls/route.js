@@ -2,7 +2,7 @@ import {
   s3,
   PutObjectCommand,
   getSignedUrl,
-} from "../../../config/cloudflareR2Client";
+} from "@/lib/cloudflareR2Client";
 
 export async function PUT(request) {
   const { files_info } = await request.json();

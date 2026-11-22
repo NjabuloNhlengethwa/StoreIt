@@ -1,4 +1,3 @@
-import supabase from "../../../config/supabaseClient";
 import { cookies } from "next/headers";
 
 export async function POST(request) {

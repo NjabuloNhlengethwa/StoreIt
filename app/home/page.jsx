@@ -8,14 +8,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 
 // COMPONENTS IMPORT
-import Navbar from "../components/Navbar";
-import StorageBar from "../components/StorageBar";
+import Navbar from "@/components/Navbar";
+import StorageBar from "@/components/StorageBar";
 
 // CONTEXT IMPORT
-import { useApp } from "../context/AppContex";
+import { useApp } from "@/lib/context/AppContex";
 
 // ACTIONS IMPORTS
-import { uploadFiles } from "../actions/upload";
+import { uploadFiles } from "@/lib/api/upload";
 import Image from "next/image";
 
 export default function Home() {
@@ -291,7 +291,9 @@ export default function Home() {
         <div className="welcome_wrapper">
           {/* LEFT COLUMN */}
           <div className="left_column">
-            <p className="welcome_msg">Welcome Back, Sir</p>
+            <p className="welcome_msg">
+              Welcome Back, {user?.profile?.username}
+            </p>
             <p>Your Cloud Awaits</p>
           </div>
           {/* RIGHT COLUMN */}

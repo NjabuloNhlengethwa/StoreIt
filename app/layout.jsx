@@ -1,9 +1,8 @@
 import { DM_Sans, Syne } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar.jsx";
-import { AppProvider } from "./context/AppContex";
+import Navbar from "@/components/Navbar.jsx";
+import { AppProvider } from "@/lib/context/AppContex";
 import { Toaster } from "sonner";
-import { AnimatePresence } from "framer-motion";
 
 const SyneFont = Syne({
   variable: "--font-syne",
@@ -24,13 +23,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${SyneFont.variable} ${DM_SansFont.variable}`}>
       <body>
-        <AnimatePresence>
-          <AppProvider>
-            <Navbar />
-            <Toaster richColors />
-            {children}
-          </AppProvider>
-        </AnimatePresence>
+        <AppProvider>
+          <Navbar />
+          <Toaster richColors />
+
+          {children}
+        </AppProvider>
       </body>
     </html>
   );
