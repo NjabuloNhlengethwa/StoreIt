@@ -136,7 +136,6 @@ export default function Home() {
   };
 
   const fileTypeIcon = (file_type) => {
-    // console.log(file_type)
     const [type, subtype] = file_type.split("/");
 
     if (type === "image") {
@@ -183,7 +182,6 @@ export default function Home() {
     e.preventDefault();
     dragCounter.current = 0;
     setDragEnter(false);
-    // console.log(e.dataTransfer.files);
 
     var newUploadedFiles = Array.from(e.dataTransfer.files).map((file) => file);
 

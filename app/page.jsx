@@ -39,7 +39,6 @@ export default function Login() {
 
       const data = await res.json();
 
-      console.log(data);
       setUser(data.user);
       router.push("/home");
     } catch (error) {

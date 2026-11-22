@@ -54,7 +54,6 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  console.log(user);
 
   const handleLogout = () => {
     setMenuOpen(false);
