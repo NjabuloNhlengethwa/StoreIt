@@ -14,7 +14,7 @@ import {
   Search,
 } from "lucide-react";
 
-import { useApp } from "../lib/context/AppContex";
+import { useApp } from "@/lib/context/AppContex";
 import Image from "next/image";
 import SearchOverlay from "./SearchOverlay";
 
