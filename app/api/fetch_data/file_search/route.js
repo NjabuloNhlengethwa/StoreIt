@@ -30,7 +30,7 @@ export async function POST(request) {
       return Response.json({ message: "Not authenticated." }, { status: 401 });
     }
 
-    const requiredFields = "file_id, type, file_size, file_type, file_name";
+    const requiredFields = "file_id, type, file_size, file_type, file_name, created_at";
 
     const { data, error } = await client
       .from("storeit")

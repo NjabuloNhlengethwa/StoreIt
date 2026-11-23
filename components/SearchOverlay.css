@@ -99,8 +99,10 @@
 
 .file_info_header {
     display: grid;
-    grid-template-columns: 5fr 1fr 1fr auto;
+    grid-template-columns: 5fr repeat(3, 1fr);
     position: relative;
+
+    gap: 100px;
 
     &::after {
         content: '';
@@ -111,5 +113,31 @@
         height: 4px;
         background-color: var(--main);
         border-radius: 10px;
+    }
+}
+
+.found_file_display{
+    padding-top: 10px;
+}
+
+.found_file_item {
+    display: grid;
+    grid-template-columns: 5fr repeat(3, 1fr);
+    gap: 100px;
+    align-items: center;
+    font-family: var(--font-body);
+    padding-left: 15px;
+    border-radius: 10px;
+    transition: transform 0.2s ease-in;
+    margin-bottom: 5px;
+
+    &:hover{
+        background-color: var(--dark);
+        /* outline: 2px solid var(--accent); */
+    }
+
+    &:active{
+        transform: scale(0.98);
+        background-color: var(--dark);
     }
 }

@@ -41,6 +41,7 @@ import delete_file from "@/lib/api/delete_file";
 import download from "@/lib/api/download";
 import get_preview_url from "@/lib/api/get_preview_url";
 import mark_favourite from "@/lib/api/mark_favourite";
+import { fileTypeIcon } from "@/lib/converter";
 
 export default function Home() {
   const {
@@ -134,31 +135,6 @@ export default function Home() {
     } catch (error) {
       toast.error("Could not load files.");
     }
-  };
-
-  const fileTypeIcon = (file_type) => {
-    const [type, subtype] = file_type.split("/");
-
-    if (type === "image") {
-      return <ImageIcon />;
-    }
-    if (type === "audio") {
-      return <AudioWaveform />;
-    }
-
-    if (type === "video") {
-      return <Video />;
-    }
-
-    if (type === "folder") {
-      return <Folder />;
-    }
-
-    if (subtype.includes("x-zip") || subtype.includes("x-zip-compressed")) {
-      return <FileArchive />;
-    }
-
-    return <File />;
   };
 
   const handleDragEnter = (e) => {

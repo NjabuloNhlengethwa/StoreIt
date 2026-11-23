@@ -1,12 +1,16 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import "./SearchOverlay.css";
-import { X } from "lucide-react";
+import { File, Folder, FolderArchive, X } from "lucide-react";
 import { AnimatePresence, motion, scale } from "motion/react";
 import { toast } from "sonner";
+import { fileTypeIcon } from "@/lib/converter";
+import { useApp } from "@/lib/context/AppContex";
 
 export default function SearchOverlay({ settoggleOverlay }) {
+  const { convertByte } = useApp();
   const [search_term, setsearch_term] = useState("");
   const [search_results, setsearch_results] = useState([]);
+  const [has_searched, sethas_searched] = useState(false);
 
   const file_search = useCallback(async () => {
     const term = search_term.trim();
@@ -24,6 +28,8 @@ export default function SearchOverlay({ settoggleOverlay }) {
       const data = await res.json();
 
       setsearch_results(data.data);
+
+      sethas_searched(true);
     } catch (error) {
       toast.error(error.message);
     }
@@ -54,7 +60,11 @@ export default function SearchOverlay({ settoggleOverlay }) {
           placeholder="Search for a file"
           value={search_term}
           onClick={(e) => e.stopPropagation()}
-          onChange={(e) => setsearch_term(e.target.value)}
+          onChange={(e) => {
+            setsearch_term(e.target.value);
+            setsearch_results([]);
+            sethas_searched(false);
+          }}
         />
         <div className="search_area" onClick={(e) => e.stopPropagation()}>
           <div className="file_info_header">
@@ -70,11 +80,27 @@ export default function SearchOverlay({ settoggleOverlay }) {
           </div>
 
           <div className="found_file_display">
-            {search_term && search_results.length === 0 && (
-              <div>
-                <p>{`No results found for "${search_term}"`}</p>
-              </div>
-            )}
+            {search_results.length > 0
+              ? search_results.map((file) => (
+                  <div key={file.file_id} className="found_file_item">
+                    <p>{file.file_name}</p>
+                    <p>{fileTypeIcon(file.file_type)}</p>
+                    <p>
+                      {file.type === "file" ? convertByte(file.file_size) : " ---- "}
+                    </p>
+                    <p>
+                      {file.created_at
+                        ? new Date(file.created_at).toLocaleDateString()
+                        : "—"}
+                    </p>
+                  </div>
+                ))
+              : has_searched &&
+                search_term.trim() && (
+                  <div>
+                    <p>{`No results found for "${search_term}"`}</p>
+                  </div>
+                )}
           </div>
         </div>
       </motion.div>
