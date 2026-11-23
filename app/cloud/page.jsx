@@ -40,6 +40,7 @@ import { uploadFiles } from "@/lib/api/upload";
 import delete_file from "@/lib/api/delete_file";
 import download from "@/lib/api/download";
 import get_preview_url from "@/lib/api/get_preview_url";
+import mark_favourite from "@/lib/api/mark_favourite";
 
 export default function Home() {
   const {
@@ -546,7 +547,16 @@ export default function Home() {
                       </AnimatePresence>
                     </div>
 
-                    <div>
+                    <div
+                      className="item_options"
+                      onClick={() =>
+                        mark_favourite(
+                          file.file_id,
+                          file.is_starred,
+                          refreshCloud,
+                        )
+                      }
+                    >
                       {file.is_starred ? (
                         <StarCheck size={20} />
                       ) : (

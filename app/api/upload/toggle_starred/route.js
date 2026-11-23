@@ -5,7 +5,7 @@ export async function PATCH(request) {
   try {
     const { file_id, is_starred } = await request.json();
 
-    if (!file_id || !is_starred) {
+    if (!file_id || is_starred === undefined) {
       return Response.json({ message: "Missing file id." }, { status: 400 });
     }
 
@@ -29,16 +29,19 @@ export async function PATCH(request) {
 
     const { data, error } = await client
       .from("storeit")
-      .update("is_starred", !is_starred)
+      .update({ is_starred: !is_starred })
       .match({
         user_id: authData.user.id,
         file_id: file_id,
       })
-      .select();
+      .select()
+      .single();
+
+    if (error) throw error;
 
     return Response.json(
-      { message: "File starred successfully.", response: folder },
-      { status: 201 },
+      { message: "File starred successfully.", response: data },
+      { status: 200 },
     );
   } catch (error) {
     return Response.json(
