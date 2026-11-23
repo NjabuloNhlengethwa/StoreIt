@@ -66,16 +66,12 @@
 .search_area {
     background-color: var(--background);
     width: calc(100vw - 100px);
-    height: max-content;
+    height: fit-content;
     border-radius: 20px;
     padding: 20px;
     position: relative;
     outline: 2px solid var(--teal_highlight);
     transition: all 0.2s ease-in;
-
-    /* &:hover {
-        height: 500px;
-    } */
 }
 
 .close_search_overlay {
@@ -85,6 +81,7 @@
     padding: 10px;
     border-radius: 10px;
     transition: all 0.2s ease-in;
+    margin-left: auto;
 
     &:hover {
         background-color: var(--dark);

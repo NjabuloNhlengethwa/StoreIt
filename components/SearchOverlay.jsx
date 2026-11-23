@@ -86,7 +86,9 @@ export default function SearchOverlay({ settoggleOverlay }) {
                     <p>{file.file_name}</p>
                     <p>{fileTypeIcon(file.file_type)}</p>
                     <p>
-                      {file.type === "file" ? convertByte(file.file_size) : " ---- "}
+                      {file.type === "file"
+                        ? convertByte(file.file_size)
+                        : " ---- "}
                     </p>
                     <p>
                       {file.created_at

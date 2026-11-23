@@ -4,7 +4,7 @@
     position: fixed;
     left: 20px;
     right: 20px;
-    padding: 15px;
+    padding: 15px 15px 15px 0;
     height: 86vh;
     background-color: var(--dark);
     border: 1px solid var(--main);
@@ -61,6 +61,27 @@
             transform: scale(0.98);
         }
     }
+}
+
+.starred_files {
+    margin-top: 10px;
+    padding: 20px;
+    background-color: var(--background);
+    border-radius: 10px;
+
+    &>h3 {
+        margin: 0;
+        display: flex;
+        gap: 5px;
+        font-family: var(--font-display);
+        padding: 10px 0;
+        justify-content: center;
+        border-bottom: 2px solid var(--ma);
+        position: relative;
+        /* border-radius: 10px; */
+    }
+
+
 }
 
 .bin_button {

@@ -231,35 +231,27 @@ export default function Home() {
 
           {currentDirectory[currentDirectory.length - 1].id !==
             binDirectory.id && (
-            <button
-              className="new_folder"
-              onClick={() => setNewFolderOverlay(true)}
-            >
-              <Folder size={20} strokeWidth={2.5} />
-              New Folder
-            </button>
-          )}
-          {/* <button
-            className="reset_directory"
-            onClick={() => setCurrentDirectory([rootDirectory])}
-          >
-            Reset
-          </button> */}
+            <div>
+              <button
+                className="new_folder"
+                onClick={() => setNewFolderOverlay(true)}
+              >
+                <Folder size={20} strokeWidth={2.5} />
+                New Folder
+              </button>
 
-          <div className="starred_files">
-            <p>
-              <StarCheck />
-              Lorem ipsum
-            </p>
-            <p>
-              <StarCheck />
-              Lorem ipsum
-            </p>
-            <p>
-              <StarCheck />
-              Lorem ipsum
-            </p>
-          </div>
+              <div className="starred_files">
+                <h3>
+                  <StarCheck />
+                  Favourites
+                </h3>
+                <p>
+                  <StarCheck />
+                  Lorem ipsum
+                </p>
+              </div>
+            </div>
+          )}
 
           <button
             className="bin_button"
