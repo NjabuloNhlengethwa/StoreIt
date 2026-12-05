@@ -1,20 +1,30 @@
 "use client";
 
 import "./login_page.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Upload, Folder, Monitor, Eye, EyeClosed } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/lib/context/AppContex";
 
+const DEMO_ACCOUNT = {
+  email: "johndoe@example.com",
+  password: "johndoe",
+};
+
 export default function Login() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const email = useRef("");
+  const password = useRef("");
 
   const { user, setUser, loading } = useApp();
+
+  function fillDemoAccount() {
+    if (email.current) email.current.value = DEMO_ACCOUNT.email;
+    if (password.current) password.current.value = DEMO_ACCOUNT.password;
+  }
 
   useEffect(() => {
     if (!loading && user) {
@@ -24,11 +34,18 @@ export default function Login() {
 
   async function loginUser(e) {
     e.preventDefault();
+
+    console.log("email", email);
+    console.log("password", password);
+
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({
+          email: email.current.value,
+          password: password.current.value,
+        }),
       });
 
       if (!res.ok) {
@@ -84,8 +101,7 @@ export default function Login() {
                   type="email"
                   placeholder="handsome@example.com"
                   autoComplete="current-email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  ref={email}
                 />
               </div>
 
@@ -95,9 +111,8 @@ export default function Login() {
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   autoComplete="current-password"
-                  value={password}
+                  ref={password}
                   required
-                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <div
                   type="button"
@@ -120,7 +135,18 @@ export default function Login() {
                 </a>
               </div>
 
-              <button className="submit_btn">Log in</button>
+              <button type="submit" className="submit_btn">
+                Log in
+              </button>
+              <button
+                className="demo_acc_button"
+                type="button"
+                onClick={() => {
+                  fillDemoAccount();
+                }}
+              >
+                Fill demo account
+              </button>
             </form>
           </div>
         </div>

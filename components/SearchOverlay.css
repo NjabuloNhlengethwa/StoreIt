@@ -1,3 +1,15 @@
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spin_border {
+    to {
+        --angle: 360deg;
+    }
+}
+
 .search_overlay {
     position: fixed;
     top: 0;
@@ -16,7 +28,6 @@
 
     &>input {
         width: calc(100% - 500px);
-        border: 0;
         border-radius: 10px;
         height: 40px;
         padding: 25 20px;
@@ -24,7 +35,20 @@
         transition: all 0.2s ease-in;
         color: var(--teal_highlight);
         font-family: var(--font-display);
-        background-color: var(--dark);
+        /* background-color: var(--dark); */
+        border: 2px solid transparent;
+        outline: none;
+
+        background:
+            linear-gradient(var(--dark), var(--dark)) padding-box,
+            conic-gradient(from var(--angle),
+                transparent 0%,
+                var(--teal_highlight) 20%,
+                var(--accent) 40%,
+                transparent 60%) border-box;
+
+        animation: spin_border 3s linear infinite;
+        transition: all 0.2s ease-in;
 
         &::placeholder {
             color: white;
@@ -34,31 +58,31 @@
     &>input:focus {
         /* background-color: var(--teal_highlight); */
         color: var(--text_primary);
-        outline: none;
+        /* outline: none; */
     }
+
 }
 
 .search_area {
     background-color: var(--background);
     width: calc(100vw - 100px);
-    height: calc(100vh - 100px);
+    height: fit-content;
     border-radius: 20px;
     padding: 20px;
     position: relative;
     outline: 2px solid var(--teal_highlight);
+    transition: all 0.2s ease-in;
 }
 
 .close_search_overlay {
-    position: absolute;
-    top: 20px;
-    right: 20px;
     width: fit-content;
     display: flex;
     align-items: center;
     padding: 10px;
     border-radius: 10px;
     transition: all 0.2s ease-in;
-    
+    margin-left: auto;
+
     &:hover {
         background-color: var(--dark);
         transform: translateY(-2px);
@@ -67,5 +91,50 @@
 
     &:active {
         transform: translateY(2px);
+    }
+}
+
+.file_info_header {
+    display: grid;
+    grid-template-columns: 5fr repeat(3, 1fr);
+    position: relative;
+
+    gap: 100px;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: var(--main);
+        border-radius: 10px;
+    }
+}
+
+.found_file_display{
+    padding-top: 10px;
+}
+
+.found_file_item {
+    display: grid;
+    grid-template-columns: 5fr repeat(3, 1fr);
+    gap: 100px;
+    align-items: center;
+    font-family: var(--font-body);
+    padding-left: 15px;
+    border-radius: 10px;
+    transition: transform 0.2s ease-in;
+    margin-bottom: 5px;
+
+    &:hover{
+        background-color: var(--dark);
+        /* outline: 2px solid var(--accent); */
+    }
+
+    &:active{
+        transform: scale(0.98);
+        background-color: var(--dark);
     }
 }

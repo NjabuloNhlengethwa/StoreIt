@@ -14,9 +14,11 @@ import {
   Search,
 } from "lucide-react";
 
-import { useApp } from "../lib/context/AppContex";
+import { useApp } from "@/lib/context/AppContex";
 import Image from "next/image";
 import SearchOverlay from "./SearchOverlay";
+
+import { demo_accout_sign_in } from "@/app/page";
 
 const links = [
   { href: "/home", label: "Home", icon: <Home size="20px" /> },
@@ -53,7 +55,6 @@ export default function Navbar() {
       document.removeEventListener("keydown", handleEscape);
     };
   }, [menuOpen]);
-
 
   const handleLogout = () => {
     setMenuOpen(false);
@@ -136,12 +137,10 @@ export default function Navbar() {
             </>
           ) : (
             <button
-              onClick={() => {
-                setNavSize(true);
-              }}
-              className="login_button"
+              onClick={() => {}}
+              className={`login_button ${user ? "not_logged" : ""}`}
             >
-              <p>{!navSize ? "Log in with Google" : "Let's get started"}</p>
+              <p>Log in with Google</p>
             </button>
           )}
         </div>

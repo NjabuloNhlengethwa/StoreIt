@@ -15,7 +15,10 @@
 
   --error: #b12424;
   --success: #37B124;
+
+  interpolate-size: allow-keywords;
 }
+
 
 *,
 *::before,
@@ -38,7 +41,7 @@
 ::-webkit-scrollbar-thumb {
   background: var(--teal_highlight);
   border-radius: 10px;
-  
+
 }
 
 /* Handle on hover */
