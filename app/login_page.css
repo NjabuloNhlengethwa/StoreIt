@@ -3,6 +3,7 @@
 .home_body {
     display: flex;
     gap: 20px;
+    padding-top: 30px;
 
     .left_column,
     .right_column {
@@ -50,7 +51,7 @@
     height: max-content;
     background-color: var(--yellow_highlight);
     border-radius: 20px;
-    height: 400px;
+    /* height: 400px; */
     display: flex;
     justify-content: center;
     flex-direction: column;

@@ -7,6 +7,11 @@ import { toast, Toaster } from "sonner";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/lib/context/AppContex";
 
+const DEMO_ACCOUNT = {
+  email: "johndoe@example.com",
+  password: "johndoe",
+};
+
 export default function Login() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -15,6 +20,11 @@ export default function Login() {
   const password = useRef("");
 
   const { user, setUser, loading } = useApp();
+
+  function fillDemoAccount() {
+    if (email.current) email.current.value = DEMO_ACCOUNT.email;
+    if (password.current) password.current.value = DEMO_ACCOUNT.password;
+  }
 
   useEffect(() => {
     if (!loading && user) {
@@ -125,7 +135,18 @@ export default function Login() {
                 </a>
               </div>
 
-              <button className="submit_btn">Log in</button>
+              <button type="submit" className="submit_btn">
+                Log in
+              </button>
+              <button
+                className="demo_acc_button"
+                type="button"
+                onClick={() => {
+                  fillDemoAccount();
+                }}
+              >
+                Fill demo account
+              </button>
             </form>
           </div>
         </div>
