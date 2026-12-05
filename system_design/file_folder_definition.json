@@ -1,0 +1,37 @@
+[
+    {
+        "type": "folder",
+        "user_id": "folder_owner",
+        "id": "folder_id",
+        "parent_id": "parent_id",
+        "folder_name": "name",
+        "creation_date": "date",
+        "marked_for_deletion": false,
+        "marked_for_deletion_date": "date"
+    },
+    {
+        "type": "file",
+        "user_id": "file_owner",
+        "id": "file_id",
+        "parent_id": "parent_id",
+        "file_name": "name",
+        "file_size": "bytes",
+        "file_type": "file_type",
+        "creation_date": "date",
+        "marked_for_deletion": false,
+        "marked_for_deletion_date": "date"
+    },
+    {
+        "user_id": "user",
+        "username": "name",
+        "email": "handsome@example.com",
+        "password_hash" : "kasvbckasbcjasbc",
+        "profile": {
+            "first_name": "John",
+            "last_name": "Doe",
+            "avatar_url": "https://example.com"
+        },
+        "role": "admin",
+        "created_at": "date"
+    }
+]

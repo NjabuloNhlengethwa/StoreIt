@@ -1,0 +1,56 @@
+:root {
+  --main: #007979;
+  --dark: #0a2b2b;
+  --dark_background: #082525;
+  --background: #0B5F5E;
+  --teal_highlight: #24b1b1;
+  --yellow_highlight: #ffe2af;
+  --accent: #e37434;
+  --background_accent_colour: #ececec;
+  --text_primary: #fff;
+  --text_secondary: #24b1b1;
+
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+
+  --error: #b12424;
+  --success: #37B124;
+
+  interpolate-size: allow-keywords;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Total width of the scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* The track (background) of the scrollbar */
+::-webkit-scrollbar-track {
+  /* background: var(--background); */
+  border-radius: 10px;
+}
+
+/* The draggable handle (thumb) */
+::-webkit-scrollbar-thumb {
+  background: var(--teal_highlight);
+  border-radius: 10px;
+
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal_highlight);
+}
+
+body {
+  margin: 0;
+  background-color: var(--dark);
+  padding: 0 200px;
+}
