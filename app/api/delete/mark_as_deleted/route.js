@@ -33,7 +33,10 @@ export async function PATCH(request) {
 
     const { new_data, new_error } = await client
       .from("storeit")
-      .update({ marked_for_deletion: true })
+      .update({
+        marked_for_deletion: true,
+        deleted_at: new Date().toISOString(),
+      })
       .match({ file_id: file_id, user_id: authData.user.id })
       .select();
 
