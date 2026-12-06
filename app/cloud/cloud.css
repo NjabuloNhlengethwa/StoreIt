@@ -15,7 +15,6 @@
     display: grid;
     grid-template-columns: 1fr 6fr;
     grid-template-rows: minmax(0, 1fr);
-    /* lock the row to the container height */
     gap: 20px;
     box-sizing: border-box;
 
@@ -24,9 +23,6 @@
         width: 100%;
         height: 100%;
         border-radius: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
     }
 
     user-select: none;
@@ -36,6 +32,9 @@
 .side_nav {
     border-right: 1px solid var(--teal_highlight);
     padding: 20px;
+    box-sizing: border-box;
+    display: grid;
+    gap: 10px;
 
     .new_folder {
         display: flex;
@@ -49,7 +48,7 @@
         font-family: var(--font-display);
         font-size: 20px;
         font-weight: 600;
-        background-color: var(--accent);
+        background-color: var(--background);
         color: var(--text_primary);
         transition: all 0.2s ease-in;
 
@@ -63,28 +62,33 @@
     }
 }
 
+.side_nav_3rows {
+    grid-template-rows: auto 1fr auto;
+}
+
+.side_nav_4rows {
+    grid-template-rows: auto auto 1fr auto;
+}
+
 .starred_files {
-    margin-top: 10px;
     padding: 20px;
     background-color: var(--background);
     border-radius: 10px;
+    height: 100%;
 
     &>h3 {
         margin: 0;
         display: flex;
         gap: 5px;
         font-family: var(--font-display);
-        padding: 10px 0;
-        justify-content: center;
         border-bottom: 2px solid var(--ma);
         position: relative;
-        /* border-radius: 10px; */
     }
 
 
 }
 
-.bin_button {
+.side_nav_button {
     width: 100%;
     padding: 10px 20px;
     border-radius: 10px;
@@ -98,7 +102,18 @@
     display: flex;
     font-size: 20px;
     gap: 5px;
+    display: flex;
+    align-items: center;
 }
+
+
+.bin_button {
+}
+
+.active_side_nav {
+    background-color: var(--accent);
+}
+
 
 .new_folder_overlay {
     position: fixed;

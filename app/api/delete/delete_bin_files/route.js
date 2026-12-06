@@ -20,10 +20,7 @@ export async function POST(request) {
     const cron_secret = process.env.CRON_JOB_SECRET;
 
     if (!authHeader || authHeader !== cron_secret) {
-      return Response.json({
-        message: "Unauthorized",
-        status: 401,
-      });
+      return Response.json({ message: "Unauthorized" }, { status: 401 });
     }
     const client = makeAdminClient();
 
@@ -44,7 +41,9 @@ export async function POST(request) {
         status: 204,
       });
 
-    const expired_files = data.filter((item) => isOlderThan30Days(item.deleted_at));
+    const expired_files = data.filter((item) =>
+      isOlderThan30Days(item.deleted_at),
+    );
 
     if (expired_files.length === 0)
       return Response.json({

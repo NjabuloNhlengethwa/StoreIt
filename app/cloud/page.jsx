@@ -218,13 +218,24 @@ export default function Home() {
     return truncated + ext;
   };
 
+  const [activeSideNavButton, setActiveSideNavButton] = useState("My Cloud");
+
   return (
     <div>
       <div className="cloud_space">
-        <div className="side_nav">
+        <div
+          className={`side_nav ${
+            currentDirectory[currentDirectory.length - 1].id === binDirectory.id
+              ? "side_nav_3rows"
+              : "side_nav_4rows"
+          } `}
+        >
           <button
-            className="bin_button"
-            onClick={() => setCurrentDirectory([rootDirectory])}
+            className={`side_nav_button ${activeSideNavButton === "My Cloud" ? "active_side_nav" : ""}`}
+            onClick={() => {
+              setActiveSideNavButton("My Cloud");
+              setCurrentDirectory([rootDirectory]);
+            }}
           >
             <Cloud /> My Cloud
           </button>
@@ -233,29 +244,34 @@ export default function Home() {
             binDirectory.id && (
             <div>
               <button
-                className="new_folder"
-                onClick={() => setNewFolderOverlay(true)}
+                className={`side_nav_button ${activeSideNavButton === "New Folder" ? "active_side_nav" : ""}`}
+                onClick={() => {
+                  setActiveSideNavButton("New Folder");
+                  setNewFolderOverlay(true);
+                }}
               >
                 <Folder size={20} strokeWidth={2.5} />
                 New Folder
               </button>
-
-              <div className="starred_files">
-                <h3>
-                  <StarCheck />
-                  Favourites
-                </h3>
-                <p>
-                  <StarCheck />
-                  Lorem ipsum
-                </p>
-              </div>
             </div>
           )}
 
+          <div className="starred_files">
+            <h3>
+              <StarCheck />
+              Favourites
+            </h3>
+            <p>
+              <StarCheck />
+              Lorem ipsum
+            </p>
+          </div>
           <button
-            className="bin_button"
-            onClick={() => setCurrentDirectory([binDirectory])}
+            className={`bin_button side_nav_button ${activeSideNavButton === "Bin" ? "active_side_nav" : ""}`}
+            onClick={() => {
+              setActiveSideNavButton("Bin");
+              setCurrentDirectory([binDirectory]);
+            }}
           >
             <Trash2Icon /> Bin
           </button>
@@ -278,11 +294,16 @@ export default function Home() {
                 />
 
                 <div>
-                  <button onClick={() => setNewFolderOverlay(false)}>
+                  <button
+                    onClick={() => {
+                      setActiveSideNavButton("My Cloud");
+                      setNewFolderOverlay(false);
+                    }}
+                  >
                     Cancel
                   </button>
                   <button
-                    onClick={async () =>
+                    onClick={async () => {
                       await new_folder(
                         newFolderName,
                         currentDirectory[currentDirectory.length - 1].id,
@@ -290,8 +311,9 @@ export default function Home() {
                         setDisplayFiles,
                         setNewFolderOverlay,
                         setNewFolderName,
-                      )
-                    }
+                      );
+                      setActiveSideNavButton("My Cloud");
+                    }}
                   >
                     Create Folder
                   </button>
@@ -300,6 +322,7 @@ export default function Home() {
             </motion.div>
           )}
         </div>
+
         <div className="display_area">
           <div className="crumbs_and_display_type">
             <div>
