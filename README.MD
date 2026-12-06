@@ -12,16 +12,16 @@ I was tired of paying an unreasonable amount of money for cloud storage I barely
 
 ## Tech Stack
 
-| Area                | Technology                       |
-|---------------------|----------------------------------|
-| **Frontend**        | Next.js                          |
-| **Styling**         | Vanilla CSS                      |
-| **Animations**      | Framer Motion / GSAP             |
-| **Backend**         | Express.js on Node.js            |
-| **Database**        | PostgreSQL (Supabase)            |
-| **Media Storage**   | Cloudflare R2                    |
-| **Auth**            | JWT via Supabase Auth            |
-| **Job Management**  | Redis *(planned)*                |
+| Area                | Technology                              |
+|---------------------|-----------------------------------------|
+| **Frontend**        | Next.js                                 |
+| **Styling**         | Vanilla CSS                             |
+| **Animations**      | Framer Motion / GSAP                    |
+| **Backend**         | Express.js on Node.js                   |
+| **Database**        | PostgreSQL (Supabase)                   |
+| **Media Storage**   | Cloudflare R2                           |
+| **Auth**            | JWT via Supabase Auth                   |
+| **Job Management**  | [@Cron job](https://cron-job.org)       |
 
 ## Getting Started
 
@@ -92,8 +92,3 @@ npm run dev
 npm run build
 npm start
 ```
-
-## Roadmap
-
-- [ ] Redis-backed job management
-- [ ] Release StoreIt as a free, public template for anyone who wants to move away from the big cloud storage providers
