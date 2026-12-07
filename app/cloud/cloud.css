@@ -35,6 +35,7 @@
     box-sizing: border-box;
     display: grid;
     gap: 10px;
+    transition: all 0.2s ease-in;
 
     .new_folder {
         display: flex;
@@ -106,9 +107,6 @@
     align-items: center;
 }
 
-
-.bin_button {
-}
 
 .active_side_nav {
     background-color: var(--accent);
@@ -210,7 +208,8 @@
     margin: 0;
     justify-content: space-between;
     padding: 10px 0;
-    border-bottom: 2px solid var(--accent);
+    align-items: end;
+    /* border-bottom: 2px solid var(--accent); */
     flex-shrink: 0;
 
     &>div:nth-child(1) {
@@ -259,7 +258,7 @@
     overflow-x: hidden;
     margin-top: 10px;
     width: 100%;
-    padding: 20px;
+    padding: 0 20px;
     border-radius: 20px 0 0 20px;
     background-color: var(--dark_background);
 
@@ -318,12 +317,23 @@
     }
 }
 
-.file_display_item {
+.header_titles {
+    font-family: var(--font-display);
+    border-bottom: 2px solid var(--accent);
     display: grid;
-    grid-template-columns: minmax(0, 4fr) 1fr 1fr 32px 32px;
+    grid-template-columns: minmax(0, 4fr) 1fr 1fr 50 50px;
     align-items: center;
     column-gap: 16px;
-    padding: 10px 12px;
+    padding: 0px 10px;
+    margin-bottom: 10px;
+}
+
+.file_display_item {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) 1fr 1fr 50 50px;
+    align-items: center;
+    column-gap: 16px;
+    padding: 0px 10px;
     border-radius: 10px;
     cursor: pointer;
 
@@ -353,10 +363,15 @@
     padding: 5px;
     border-radius: 5px;
     position: relative;
+    transition: all 0.2s ease-in;
 
     &:hover {
         background-color: var(--accent);
+    }
 
+    &:active:not(:has(.item_options_pop_up:active)) {
+        transform: scale(0.92);
+        opacity: 0.7;
     }
 
     &>.item_options_pop_up {
@@ -364,14 +379,15 @@
         position: absolute;
         right: 20px;
         top: 0;
+        z-index: 100;
         display: flex;
         flex-direction: column;
-        width: fit-content;
+        width: max-content;
         padding: 10px;
         border-radius: 20px;
 
-
         &>div {
+            box-sizing: border-box;
             transition: all 0.2s ease-in;
             display: flex;
             padding: 5px 10px;
@@ -379,6 +395,7 @@
             gap: 10px;
             width: 100%;
             align-items: center;
+            cursor: pointer;
 
             &:hover {
                 background-color: var(--accent);
@@ -391,13 +408,10 @@
 
             &>div>p {
                 margin: 0;
-
             }
         }
-
     }
 }
-
 
 .reset_directory {
     display: flex;

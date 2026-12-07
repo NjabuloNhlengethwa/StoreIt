@@ -8,28 +8,14 @@ import StorageBar from "@/components/StorageBar";
 import { useApp } from "@/lib/context/AppContex";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArchiveRestore,
-  AudioLines,
-  AudioWaveform,
   Cloud,
-  CloudBackup,
-  Delete,
-  Download,
-  EllipsisVertical,
-  File,
-  FileArchive,
   Folder,
   Grid,
   Image as ImageIcon,
-  Import,
   List,
-  Star,
   StarCheck,
-  Trash,
   Trash2Icon,
-  Upload,
   UploadCloud,
-  Video,
   X,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -37,11 +23,9 @@ import { motion, AnimatePresence } from "framer-motion";
 // ACTIONS IMPORT
 import new_folder from "@/lib/api/new_folder";
 import { uploadFiles } from "@/lib/api/upload";
-import delete_file from "@/lib/api/delete_file";
 import download from "@/lib/api/download";
 import get_preview_url from "@/lib/api/get_preview_url";
-import mark_favourite from "@/lib/api/mark_favourite";
-import { fileTypeIcon } from "@/lib/converter";
+import ListItem from "@/components/ListItem";
 
 export default function Home() {
   const {
@@ -69,7 +53,9 @@ export default function Home() {
 
   const dragCounter = useRef(0);
 
-  const [showItemOptions, setShowItemOptions] = useState("");
+  const [activeSideNavButton, setActiveSideNavButton] = useState(
+    currentDirectory[currentDirectory.length - 1].id,
+  );
 
   useEffect(() => {
     // WAIT FOR THE LOGIN CHECK, THEN REDIRECT IF THERE IS NO USER
@@ -101,6 +87,8 @@ export default function Home() {
         }
 
         setDisplayFiles(data.response ?? []);
+        console.log(data.response);
+
         setFilesLoaded(true);
       } catch (error) {
         toast.error("Could not load files.");
@@ -209,16 +197,11 @@ export default function Home() {
     );
   };
 
-  const truncateFileName = (fileName, max = 30) => {
-    const lastDot = fileName.lastIndexOf(".");
-    const hasExt = lastDot > 0;
-    const base = hasExt ? fileName.slice(0, lastDot) : fileName;
-    const ext = hasExt ? fileName.slice(lastDot) : "";
-    const truncated = base.slice(0, max) + (base.length > max ? "…" : "");
-    return truncated + ext;
-  };
+  const inBin = currentDirectory[0].id === binDirectory.id;
 
-  const [activeSideNavButton, setActiveSideNavButton] = useState("My Cloud");
+  const cloudActive = !inBin && !newFolderOverlay;
+  const newFolderActive = !inBin && newFolderOverlay;
+  const binActive = inBin;
 
   return (
     <div>
@@ -231,9 +214,9 @@ export default function Home() {
           } `}
         >
           <button
-            className={`side_nav_button ${activeSideNavButton === "My Cloud" ? "active_side_nav" : ""}`}
+            className={`side_nav_button ${cloudActive ? "active_side_nav" : ""}`}
             onClick={() => {
-              setActiveSideNavButton("My Cloud");
+              setNewFolderOverlay(false);
               setCurrentDirectory([rootDirectory]);
             }}
           >
@@ -244,9 +227,8 @@ export default function Home() {
             binDirectory.id && (
             <div>
               <button
-                className={`side_nav_button ${activeSideNavButton === "New Folder" ? "active_side_nav" : ""}`}
+                className={`side_nav_button ${newFolderActive ? "active_side_nav" : ""}`}
                 onClick={() => {
-                  setActiveSideNavButton("New Folder");
                   setNewFolderOverlay(true);
                 }}
               >
@@ -267,9 +249,9 @@ export default function Home() {
             </p>
           </div>
           <button
-            className={`bin_button side_nav_button ${activeSideNavButton === "Bin" ? "active_side_nav" : ""}`}
+            className={`bin_button side_nav_button ${binActive ? "active_side_nav" : ""}`}
             onClick={() => {
-              setActiveSideNavButton("Bin");
+              setNewFolderOverlay(false);
               setCurrentDirectory([binDirectory]);
             }}
           >
@@ -296,7 +278,6 @@ export default function Home() {
                 <div>
                   <button
                     onClick={() => {
-                      setActiveSideNavButton("My Cloud");
                       setNewFolderOverlay(false);
                     }}
                   >
@@ -312,7 +293,6 @@ export default function Home() {
                         setNewFolderOverlay,
                         setNewFolderName,
                       );
-                      setActiveSideNavButton("My Cloud");
                     }}
                   >
                     Create Folder
@@ -371,6 +351,30 @@ export default function Home() {
                 </motion.div>
               )}
 
+              <div className="header_titles">
+                <p>Name</p>
+                <p>Size</p>
+                {currentDirectory[currentDirectory.length - 1].id !==
+                binDirectory.id ? (
+                  <p>Creation date</p>
+                ) : (
+                  <p>Deletion date</p>
+                )}
+
+                {currentDirectory[currentDirectory.length - 1].id !==
+                binDirectory.id ? (
+                  <p>Actions</p>
+                ) : (
+                  <p>Actions</p>
+                )}
+
+                {currentDirectory[currentDirectory.length - 1].id !==
+                binDirectory.id ? (
+                  <p>Star</p>
+                ) : (
+                  <p>{""}</p>
+                )}
+              </div>
               {!filesLoaded && (
                 <motion.div
                   key="loading"
@@ -433,128 +437,13 @@ export default function Home() {
 
               {filesLoaded &&
                 displayFiles.map((file, index) => (
-                  <motion.div
-                    className="file_display_item"
-                    key={file.file_id}
-                    onDoubleClick={() => {
-                      file_type_check(file);
-                    }}
-                    initial={{ opacity: 0, x: -40, scale: 0.9 }}
-                    animate={{
-                      opacity: 1,
-                      x: 0,
-                      scale: 1,
-                      transition: {
-                        duration: 0.3,
-                        ease: "easeInOut",
-                        delay: Math.min(index, 10) * 0.06,
-                      },
-                    }}
-                    exit={{
-                      opacity: 0,
-                      x: 0,
-                      scale: 0,
-                      transition: {
-                        duration: 0.25,
-                        ease: "easeInOut",
-                        delay: Math.min(index, 10) * 0.01,
-                      },
-                    }}
-                  >
-                    <div>
-                      {fileTypeIcon(file.file_type)}
-                      {truncateFileName(file.file_name)}
-                    </div>
-                    <div>
-                      {file.file_type === "folder" || file.file_size == null
-                        ? "—"
-                        : convertByte(file.file_size)}
-                    </div>
-                    <div>{new Date(file.created_at).toLocaleDateString()}</div>
-                    <div
-                      className="item_options"
-                      onClick={() => {
-                        setShowItemOptions(file.file_id);
-                      }}
-                    >
-                      <EllipsisVertical size={20} />
-                      <AnimatePresence>
-                        {showItemOptions === file.file_id && (
-                          <motion.div
-                            key={file.file_id}
-                            initial={{ opacity: 0, scale: 0.5 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.5 }}
-                            transition={{ duration: 0.2 }}
-                            className="item_options_pop_up"
-                            onMouseLeave={() => setShowItemOptions("")}
-                          >
-                            {currentDirectory[currentDirectory.length - 1]
-                              .id !== binDirectory.id && (
-                              <>
-                                <div
-                                  onClick={() =>
-                                    delete_file(file.file_id, refreshCloud)
-                                  }
-                                >
-                                  <Trash /> <p>Delete</p>
-                                </div>
-                                {file.file_type !== "folder" &&
-                                  currentDirectory[currentDirectory.length - 1]
-                                    .id !== binDirectory.id && (
-                                    <div
-                                      onClick={() =>
-                                        download(file.file_id, file.file_name)
-                                      }
-                                    >
-                                      <Download /> <p>Download</p>
-                                    </div>
-                                  )}
-                              </>
-                            )}
-
-                            {file.file_type !== "folder" &&
-                              currentDirectory[currentDirectory.length - 1]
-                                .id === binDirectory.id && (
-                                <>
-                                  <div
-                                    onClick={() =>
-                                      console.log(file.file_id, refreshCloud)
-                                    }
-                                  >
-                                    <Trash /> <p>Delete</p>
-                                  </div>
-                                  <div
-                                    onClick={() =>
-                                      console.log(file.file_id, file.file_name)
-                                    }
-                                  >
-                                    <ArchiveRestore /> <p>Restore</p>
-                                  </div>
-                                </>
-                              )}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    <div
-                      className="item_options"
-                      onClick={() =>
-                        mark_favourite(
-                          file.file_id,
-                          file.is_starred,
-                          refreshCloud,
-                        )
-                      }
-                    >
-                      {file.is_starred ? (
-                        <StarCheck size={20} />
-                      ) : (
-                        <Star size={20} />
-                      )}
-                    </div>
-                  </motion.div>
+                  <ListItem
+                    key={index}
+                    file={file}
+                    index={index}
+                    refreshCloud={refreshCloud}
+                    file_type_check={file_type_check}
+                  />
                 ))}
             </AnimatePresence>
           </div>

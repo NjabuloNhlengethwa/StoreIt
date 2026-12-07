@@ -31,7 +31,7 @@ export async function POST(request) {
     }
 
     const requiredFields =
-      "file_id, type, file_size, file_type, file_name, created_at, is_starred";
+      "file_id, type, file_size, file_type, file_name, created_at, deleted_at, is_starred";
 
     const matchFields = {
       user_id: authData.user.id,
