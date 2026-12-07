@@ -332,10 +332,11 @@ export default function Home() {
 
           <div
             className="folder_file_display"
-            onDragEnter={handleDragEnter}
-            onDragLeave={handleDragLeave}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
+
+            onDragEnter={!inBin ? handleDragEnter : null}
+            onDragLeave={!inBin ? handleDragLeave : null}
+            onDragOver={ !inBin ? handleDragOver :null}
+            onDrop={!inBin ? handleDrop: null}
           >
             <AnimatePresence initial={false}>
               {dragEnter && (
@@ -419,7 +420,7 @@ export default function Home() {
                 currentDirectory[currentDirectory.length - 1].id ===
                   binDirectory.id && (
                   <motion.div
-                    key="empty"
+                    key="empty_bin"
                     initial={{ opacity: 0 }}
                     animate={{
                       opacity: 1,
